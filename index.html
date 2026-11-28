@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Xưởng Mạch" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Xưởng Mạch Thực Chiến" />
+  <meta name="description" content="Ứng dụng học điện tử thực chiến, thiết kế PCB, lập trình IoT và sửa chữa board mạch công nghiệp với 114 bài học và bộ công cụ kỹ sư." />
+  <title>Xưởng Mạch Thực Chiến — Học Điện Tử, PCB, IoT & Sửa Board</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            pcb: {
+              dark: '#064e3b',
+              trace: '#10b981',
+              gold: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Dynamic PWA Manifest & Apple Touch Icon -->
+  <script>
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+        <rect x="36" y="36" width="440" height="440" rx="86" fill="none" stroke="#10b981" stroke-width="8" stroke-opacity="0.35"/>
+        <path d="M96 176 H176 L208 144 H304 L336 176 H416" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"/>
+        <path d="M96 336 H176 L208 368 H304 L336 336 H416" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"/>
+        <rect x="164" y="164" width="184" height="184" rx="28" fill="#064e3b" stroke="url(#gold)" stroke-width="14"/>
+        <circle cx="204" cy="204" r="12" fill="#fbbf24"/>
+        <path d="M236 220 H292 M236 256 H292 M236 292 H272" stroke="#ecfdf5" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="96" cy="176" r="14" fill="#fbbf24"/>
+        <circle cx="416" cy="176" r="14" fill="#fbbf24"/>
+        <circle cx="96" cy="336" r="14" fill="#fbbf24"/>
+        <circle cx="416" cy="336" r="14" fill="#fbbf24"/>
+      </svg>`;
+      const iconUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = iconUri;
+      document.head.appendChild(appleLink);
+
+      const favicon = document.createElement('link');
+      favicon.rel = 'icon';
+      favicon.type = 'image/svg+xml';
+      favicon.href = iconUri;
+      document.head.appendChild(favicon);
+
+      const manifest = {
+        name: 'Xưởng Mạch Thực Chiến — Học Điện Tử, PCB, IoT & Sửa Board',
+        short_name: 'Xưởng Mạch',
+        description: 'Học điện tử thực chiến, thiết kế PCB, IoT & sửa board công nghiệp',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#0f172a',
+        theme_color: '#0f172a',
+        orientation: 'any',
+        icons: [
+          { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = manifestUri;
+      document.head.appendChild(manifestLink);
+    })();
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* PCB Grid Subtle Pattern */
+    .pcb-grid {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .dark .pcb-grid {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+    }
+
+    /* Pulse indicator */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
+    }
+    .animate-soft-pulse { animation: softPulse 1.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-950 border border-emerald-500/40 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="6" width="12" height="12" rx="2" class="text-amber-400" stroke="currentColor"/>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            <circle cx="10" cy="10" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate text-slate-900 dark:text-white">
+              Xưởng Mạch Thực Chiến
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              PRO v4.0
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            Học Điện Tử • PCB • IoT • Sửa Board
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop 4-Space Navigation -->
+      <nav class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70" aria-label="Không gian chính">
+        <button onclick="switchSpace('learn')" id="nav-desk-learn" class="space-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <span>🎓</span><span>Học Tập (114)</span>
+        </button>
+        <button onclick="switchSpace('workbench')" id="nav-desk-workbench" class="space-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <span>🛠️</span><span>Bàn Làm Việc Kỹ Sư</span>
+        </button>
+        <button onclick="switchSpace('repair')" id="nav-desk-repair" class="space-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <span>🧰</span><span>Thiết Bị & Sửa Chữa</span>
+        </button>
+        <button onclick="switchSpace('review')" id="nav-desk-review" class="space-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+          <span>🧠</span><span>Ôn Tập & Phỏng Vấn</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Cloud Status Pill + Theme + PWA Install -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Cloud Status Pill Button (Upgrade 2) -->
+        <button onclick="openCloudModal()" id="cloud-status-pill" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" title="Tài khoản & Đồng bộ đám mây Firebase">
+          <span id="cloud-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="cloud-status-text" class="max-w-[115px] sm:max-w-[165px] truncate">Chế độ cục bộ</span>
+          <span id="cloud-user-badge" class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-brand-500/15 text-brand-700 dark:text-brand-300 text-[10px] font-bold">Cloud</span>
+        </button>
+
+        <!-- Install PWA Button (shown when installable or on mobile help) -->
+        <button onclick="triggerPwaInstall()" id="pwa-install-btn" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition" title="Cài đặt ứng dụng lên màn hình chính">
+          <span>📲</span><span class="hidden xl:inline">Cài App</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 lg:pb-10">
+
+    <!-- =====================================================================
+         SPACE 1: HỌC TẬP (114 BÀI HỌC THỰC CHIẾN CHIA 4 CHẶNG)
+    ====================================================================== -->
+    <section id="space-learn" class="space-section space-y-5">
+      <!-- Progress & Overview Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white p-4 sm:p-6 shadow-lg border border-slate-700/80 relative overflow-hidden">
+        <div class="pcb-grid absolute inset-0 opacity-40 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-2">
+              <span>⚡ Lộ trình Kỹ sư Phần cứng & Sửa Board</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">114 Bài Học Thực Chiến Từ Zero Đến Làm Chủ Xưởng Mạch</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              Mỗi bài gồm sơ đồ nguyên lý SVG chuẩn kỹ thuật, kinh nghiệm xương máu đi làm, checklist thực hành, ghi chú tự động lưu & trắc nghiệm kiểm tra hiểu sâu.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-3.5 border border-white/15 min-w-[220px]">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-200">Tiến độ hoàn thành</span>
+              <span id="learn-progress-label" class="text-emerald-300 font-mono">0 / 114 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900/80 rounded-full overflow-hidden">
+              <div id="learn-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between mt-2 text-[11px] text-slate-300">
+              <span id="learn-streak-info">Chặng 1→4 đầy đủ</span>
+              <button onclick="jumpToNextUnfinished()" class="text-amber-300 hover:underline font-semibold">Học tiếp →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Tabs + Search & Level Filters -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <!-- 4 Stage Pills -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2" id="stage-filter-tabs">
+          <button onclick="setStageFilter(1)" data-stage="1" class="stage-btn text-left p-2.5 rounded-xl border transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Chặng 1 • 29 bài</div>
+            <div class="text-xs sm:text-sm font-bold truncate">Linh Kiện & Đo Lường</div>
+          </button>
+          <button onclick="setStageFilter(2)" data-stage="2" class="stage-btn text-left p-2.5 rounded-xl border transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Chặng 2 • 28 bài</div>
+            <div class="text-xs sm:text-sm font-bold truncate">Vẽ PCB & Sản Xuất</div>
+          </button>
+          <button onclick="setStageFilter(3)" data-stage="3" class="stage-btn text-left p-2.5 rounded-xl border transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Chặng 3 • 29 bài</div>
+            <div class="text-xs sm:text-sm font-bold truncate">Lập Trình & IoT</div>
+          </button>
+          <button onclick="setStageFilter(4)" data-stage="4" class="stage-btn text-left p-2.5 rounded-xl border transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Chặng 4 • 28 bài</div>
+            <div class="text-xs sm:text-sm font-bold truncate">Sửa Board Gia Dụng & CN</div>
+          </button>
+        </div>
+
+        <!-- Search & Secondary Filter Row -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <input id="lesson-search-input" oninput="renderLessonList()" type="text" placeholder="Tìm bài học (VD: MOSFET, Buck, PC817, RS485, Bếp từ, Biến tần, DRC...)" class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div class="flex gap-2">
+            <button onclick="setStageFilter(0)" data-stage="0" class="stage-btn px-3 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap">
+              Tất cả (114)
+            </button>
+            <select id="lesson-level-filter" onchange="renderLessonList()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none">
+              <option value="all">Mọi cấp độ</option>
+              <option value="Nền tảng">Nền tảng</option>
+              <option value="Thực chiến">Thực chiến</option>
+              <option value="Chuyên sâu">Chuyên sâu</option>
+            </select>
+            <select id="lesson-status-filter" onchange="renderLessonList()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="uncompleted">Chưa xong</option>
+              <option value="completed">Đã hoàn thành</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master-Detail Lesson Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Lesson List Sidebar -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Danh sách bài học</span>
+            <span id="filtered-lesson-count" class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">29 bài</span>
+          </div>
+          <div id="lesson-list-container" class="max-h-[420px] lg:max-h-[760px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Active Lesson Viewer -->
+        <div id="lesson-detail-container" class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SPACE 2: BÀN LÀM VIỆC KỸ SƯ (10 MÁY TÍNH + 5 CÔNG CỤ SẢN XUẤT)
+    ====================================================================== -->
+    <section id="space-workbench" class="space-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>🛠️ Bàn Làm Việc Kỹ Sư Phần Cứng & Sản Xuất</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            10 máy tính thiết kế mạch chính xác + 5 công cụ quản lý BOM, Bring-up, Gerber, README & Code IoT.
+          </p>
+        </div>
+        <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 self-start">
+          <button onclick="switchWorkbenchTab('calcs')" id="wb-tab-calcs" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">
+            🧮 10 Máy Tính Kỹ Thuật
+          </button>
+          <button onclick="switchWorkbenchTab('prod')" id="wb-tab-prod" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">
+            🏭 5 Công Cụ Sản Xuất & CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: 10 ENGINEERING CALCULATORS -->
+      <div id="wb-view-calcs" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Calc 1: Ohm & LED Simulator -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">1. Định Luật Ohm & Mô Phỏng LED</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-700 dark:text-amber-300">V = I × R</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Nguồn Vcc (V)</label>
+              <input id="c1-vcc" type="number" step="0.1" value="12" oninput="calcOhmLed()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Màu LED (Vf)</label>
+              <select id="c1-vf" onchange="calcOhmLed()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="2.0|ef4444">Đỏ (2.0V)</option>
+                <option value="2.1|f59e0b">Vàng (2.1V)</option>
+                <option value="3.0|10b981">Xanh lá (3.0V)</option>
+                <option value="3.2|3b82f6" selected>Xanh dương (3.2V)</option>
+                <option value="3.3|f8fafc">Trắng (3.3V)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Dòng LED (mA)</label>
+              <input id="c1-if" type="number" step="1" value="15" oninput="calcOhmLed()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div id="c1-result" class="text-xs space-y-1 font-mono"></div>
+            <div class="flex flex-col items-center">
+              <div id="c1-led-bulb" class="w-10 h-10 rounded-full border-2 border-slate-400 transition-all duration-300 flex items-center justify-center text-[10px] font-bold">LED</div>
+              <span id="c1-led-state" class="text-[10px] mt-1 font-semibold text-emerald-500">Sáng chuẩn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calc 2: 4/5 Band Resistor Color Decoder -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">2. Giải Mã Vạch Màu Điện Trở (4 & 5 Vòng)</h3>
+            <select id="c2-bands" onchange="renderResistorBandsUI()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+              <option value="4">4 Vòng màu</option>
+              <option value="5">5 Vòng màu</option>
+            </select>
+          </div>
+          <div id="c2-selectors" class="grid grid-cols-4 gap-1.5 text-xs"></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex flex-col items-center gap-2">
+            <svg id="c2-svg" class="w-full max-w-[260px] h-12" viewBox="0 0 260 48"></svg>
+            <div id="c2-result" class="text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400">10 kΩ ±5%</div>
+          </div>
+        </div>
+
+        <!-- Calc 3: ADC Voltage Divider -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">3. Cầu Chia Áp Đo Pin / Cảm Biến ADC</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/15 text-blue-600 dark:text-blue-300">Vout = Vin·R2/(R1+R2)</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Vin (V)</label>
+              <input id="c3-vin" type="number" step="0.1" value="24" oninput="calcDivider()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">R1 trên (kΩ)</label>
+              <input id="c3-r1" type="number" step="0.1" value="68" oninput="calcDivider()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">R2 dưới (kΩ)</label>
+              <input id="c3-r2" type="number" step="0.1" value="10" oninput="calcDivider()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">ADC Vref</label>
+              <select id="c3-vref" onchange="calcDivider()" class="w-full px-1.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">
+                <option value="3.3">3.3V (ESP32)</option>
+                <option value="5.0">5.0V (AVR)</option>
+              </select>
+            </div>
+          </div>
+          <div id="c3-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 4: E24 Standard Resistor Pair & Series/Parallel Finder -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">4. Dò Cặp Điện Trở Chuẩn E24 (Nối Tiếp / Song Song)</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/15 text-purple-600 dark:text-purple-300">Auto-Match</span>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <div class="flex-1">
+              <label class="block text-slate-500 mb-1">Giá trị điện trở lẻ mong muốn (Ω)</label>
+              <input id="c4-target" type="number" step="1" value="1350" oninput="calcE24Match()" class="w-full px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div class="self-end">
+              <button onclick="calcE24Match()" class="px-3.5 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Dò cặp</button>
+            </div>
+          </div>
+          <div id="c4-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 5: PCB Trace Width IPC-2221 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">5. Độ Rộng Đường Mạch PCB (Chuẩn IPC-2221)</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">IPC-2221</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Dòng I (A)</label>
+              <input id="c5-current" type="number" step="0.1" value="3.5" oninput="calcPcbTrace()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Đồng (oz)</label>
+              <select id="c5-oz" onchange="calcPcbTrace()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">
+                <option value="1">1 oz (35µm)</option>
+                <option value="2">2 oz (70µm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Tăng nhiệt (°C)</label>
+              <input id="c5-temp" type="number" value="15" oninput="calcPcbTrace()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Lớp mạch</label>
+              <select id="c5-layer" onchange="calcPcbTrace()" class="w-full px-1.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="ext">Lớp ngoài</option>
+                <option value="int">Lớp trong</option>
+              </select>
+            </div>
+          </div>
+          <div id="c5-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 6: Creepage & Clearance High Voltage -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">6. Khe Hở Cách Điện An Toàn (Creepage & Clearance)</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/15 text-rose-600 dark:text-rose-300">IEC 60950 / 62368</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Điện áp đỉnh làm việc (Vpeak)</label>
+              <input id="c6-volt" type="number" value="325" oninput="calcCreepage()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Cấp cách điện / Môi trường</label>
+              <select id="c6-grade" onchange="calcCreepage()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="basic">Cách điện cơ bản (L-N)</option>
+                <option value="reinforced">Cách điện tăng cường (Sơ-Thứ cấp)</option>
+              </select>
+            </div>
+          </div>
+          <div id="c6-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 7: Optocoupler PC817 & RC Snubber -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">7. Trở Hạn Dòng Opto PC817 & Mạch Snubber RC</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">Cách ly & Dập xung</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Vcc điều khiển (V)</label>
+              <input id="c7-vcc" type="number" step="0.1" value="3.3" oninput="calcOptoSnubber()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Dòng If LED (mA)</label>
+              <input id="c7-if" type="number" step="1" value="8" oninput="calcOptoSnubber()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Tải AC Relay/Triac</label>
+              <select id="c7-load" onchange="calcOptoSnubber()" class="w-full px-1.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="small">Tải nhỏ (&lt;100W)</option>
+                <option value="motor" selected>Động cơ / Van từ</option>
+              </select>
+            </div>
+          </div>
+          <div id="c7-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 8: IoT Battery & Deep Sleep Lifetime -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">8. Thời Lượng Pin & Deep Sleep Cảm Biến IoT</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Low Power</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Pin (mAh)</label>
+              <input id="c8-cap" type="number" value="2600" oninput="calcBatteryLife()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Ngủ (µA)</label>
+              <input id="c8-sleep" type="number" value="25" oninput="calcBatteryLife()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Phát WiFi (mA)</label>
+              <input id="c8-active" type="number" value="140" oninput="calcBatteryLife()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Chu kỳ (phút)</label>
+              <input id="c8-interval" type="number" value="15" oninput="calcBatteryLife()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+          </div>
+          <div id="c8-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 9: Series Test Lamp & CBB22 Capacitive Dropper -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">9. Đèn Thử Tải Chống Nổ & Hạ Áp Tụ CBB22</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-600 dark:text-amber-300">220VAC Safety</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Công suất board (W)</label>
+              <input id="c9-boardw" type="number" value="25" oninput="calcLampCbb()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Tụ CBB22 (µF)</label>
+              <input id="c9-cbb" type="number" step="0.1" value="1.0" oninput="calcLampCbb()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Tần số lưới (Hz)</label>
+              <select id="c9-freq" onchange="calcLampCbb()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">
+                <option value="50">50 Hz (VN)</option>
+                <option value="60">60 Hz</option>
+              </select>
+            </div>
+          </div>
+          <div id="c9-result" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs font-mono space-y-1"></div>
+        </div>
+
+        <!-- Calc 10: MQTT / WebSocket Packet Simulator -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base">10. Giả Lập Gói Tin MQTT / WebSocket IoT</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">JSON Payload</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="col-span-2">
+              <label class="block text-slate-500 mb-1">MQTT Topic</label>
+              <input id="c10-topic" type="text" value="xuongmach/node01/telemetry" oninput="simulateMqtt()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">QoS</label>
+              <select id="c10-qos" onchange="simulateMqtt()" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono">
+                <option value="0">QoS 0</option>
+                <option value="1" selected>QoS 1</option>
+                <option value="2">QoS 2</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <pre id="c10-payload" class="flex-1 p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-[11px] font-mono overflow-x-auto"></pre>
+            <button onclick="simulateMqtt(true)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">Bắn gói tin</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: 5 PRODUCTION & HANDOVER TOOLS -->
+      <div id="wb-view-prod" class="hidden space-y-6">
+        <!-- Tool 1: BOM Cost Estimator with Full Edit/Delete & CSV Export (Upgrade 3) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg">1. Dự Toán Giá BOM (1 – 10 – 100 – 1000 Board) & Xuất CSV</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Quản lý danh mục linh kiện, mã thay thế (Alt MPN), sửa/xóa từng dòng và xuất file CSV báo giá.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="bom-qty-tier" onchange="renderBomTable()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="1">Lô mẫu: 1 Board (100% giá lẻ)</option>
+                <option value="10">Lô thử: 10 Board (Giảm 8%)</option>
+                <option value="100" selected>Sản xuất nhỏ: 100 Board (Giảm 20%)</option>
+                <option value="1000">Sản xuất lớn: 1000 Board (Giảm 34%)</option>
+              </select>
+              <button onclick="exportBomCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <span>📥</span><span>Xuất BOM (.CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add / Edit BOM Form -->
+          <form onsubmit="saveBomItem(event)" class="grid grid-cols-2 sm:grid-cols-7 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+            <input type="hidden" id="bom-edit-id" value="" />
+            <input id="bom-ref" required placeholder="Ký hiệu (U1, R3)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <input id="bom-value" required placeholder="Giá trị / Tên IC" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            <input id="bom-pkg" required placeholder="Footprint (0603, SOP8)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <input id="bom-alt" placeholder="Mã thay thế (Alt)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <input id="bom-qty" type="number" min="1" value="1" required placeholder="SL/board" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <input id="bom-price" type="number" min="10" step="10" value="1500" required placeholder="Đơn giá (đ)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <div class="flex gap-1 col-span-2 sm:col-span-1">
+              <button type="submit" id="bom-submit-btn" class="flex-1 px-3 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold">+ Thêm</button>
+              <button type="button" id="bom-cancel-btn" onclick="resetBomForm()" class="hidden px-2.5 py-2 rounded-lg bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-white font-bold">✕</button>
+            </div>
+          </form>
+
+          <!-- BOM Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 uppercase font-bold">
+                <tr>
+                  <th class="p-2.5">Ref</th>
+                  <th class="p-2.5">Linh kiện / Giá trị</th>
+                  <th class="p-2.5">Footprint</th>
+                  <th class="p-2.5">Mã thay thế (Alt)</th>
+                  <th class="p-2.5 text-right">SL</th>
+                  <th class="p-2.5 text-right">Đơn giá (đ)</th>
+                  <th class="p-2.5 text-right">Thành tiền</th>
+                  <th class="p-2.5 text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="bom-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              <tfoot id="bom-table-foot" class="bg-emerald-50/70 dark:bg-emerald-950/30 font-bold"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tool 2: Bring-up Log with Edit/Delete & CSV Export (Upgrade 3) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg">2. Biên Bản Kiểm Thử Board (Bring-up Log) & Xuất CSV</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ghi chép đo đạc nguồn 3.3V/5V/12V, dao động thạch anh, dòng tiêu thụ khi nạp mạch mới.</p>
+            </div>
+            <button onclick="exportBringupCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 self-start shadow-sm">
+              <span>📥</span><span>Xuất Bring-up (.CSV)</span>
+            </button>
+          </div>
+
+          <form onsubmit="saveBringupItem(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+            <input type="hidden" id="bu-edit-id" value="" />
+            <input id="bu-board" required placeholder="Tên Board / Rev (VD: Main_v1.2)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            <input id="bu-rail" required placeholder="Điểm đo (VD: +3V3_MCU)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <input id="bu-measured" required placeholder="Giá trị đo (VD: 3.31V / 18mA)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+            <select id="bu-status" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold">
+              <option value="PASS">✅ PASS</option>
+              <option value="WARN">⚠️ CẦN THEO DÕI</option>
+              <option value="FAIL">❌ FAIL</option>
+            </select>
+            <input id="bu-note" placeholder="Ghi chú kỹ thuật..." class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            <div class="flex gap-1">
+              <button type="submit" id="bu-submit-btn" class="flex-1 px-3 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold">+ Lưu đo</button>
+              <button type="button" id="bu-cancel-btn" onclick="resetBringupForm()" class="hidden px-2.5 py-2 rounded-lg bg-slate-300 dark:bg-slate-700 font-bold">✕</button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 uppercase font-bold">
+                <tr>
+                  <th class="p-2.5">Thời gian</th>
+                  <th class="p-2.5">Board / Rev</th>
+                  <th class="p-2.5">Điểm kiểm tra</th>
+                  <th class="p-2.5">Kết quả đo</th>
+                  <th class="p-2.5">Trạng thái</th>
+                  <th class="p-2.5">Ghi chú</th>
+                  <th class="p-2.5 text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="bu-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tool 3, 4, 5 Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Tool 3: Pre-Power & Gerber Export Checklist -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm">3. Checklist Trước Cấp Điện & Xuất Gerber</h3>
+            </div>
+            <select id="gerber-board-type" onchange="renderGerberChecklist()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+              <option value="2layer">Mạch điều khiển 2 lớp cơ bản</option>
+              <option value="4layer">Mạch tốc độ cao 4 lớp (GND/PWR Plane)</option>
+              <option value="smps">Mạch nguồn xung AC-DC (220VAC)</option>
+              <option value="rf">Mạch không dây WiFi / BLE / LoRa</option>
+            </select>
+            <div id="gerber-checklist-items" class="space-y-2 text-xs"></div>
+          </div>
+
+          <!-- Tool 4: Technical README.md Generator -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm">4. Trình Tạo Tài Liệu Bàn Giao README.md</h3>
+              <button onclick="copyReadmeOutput()" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-[11px] font-bold">Sao chép</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <input id="rm-name" value="SmartRelay_4CH_v2.1" oninput="generateReadme()" placeholder="Tên dự án" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              <input id="rm-mcu" value="ESP32-S3-WROOM-1" oninput="generateReadme()" placeholder="Vi điều khiển" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              <input id="rm-power" value="12VDC - 24VDC (Cách ly Opto)" oninput="generateReadme()" placeholder="Nguồn cấp" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              <input id="rm-comm" value="RS485 Modbus RTU + WiFi MQTT" oninput="generateReadme()" placeholder="Giao tiếp" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <textarea id="rm-output" rows="8" readonly class="w-full p-2.5 rounded-xl bg-slate-900 text-slate-200 font-mono text-[11px] focus:outline-none"></textarea>
+          </div>
+
+          <!-- Tool 5: Embedded Snippets & Web MQTT Dashboard -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm">5. Thư Viện Mã Nhúng & Web MQTT</h3>
+              <button onclick="copySnippetOutput()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Copy Code</button>
+            </div>
+            <select id="snippet-selector" onchange="renderSnippetCode()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+              <option value="esp_mqtt">ESP32 WiFi + MQTT Reconnect Non-blocking</option>
+              <option value="modbus_crc">C/C++ Tính CRC16 Modbus RTU Chuẩn</option>
+              <option value="adc_kalman">Bộ Lọc Trung Bình Trượt & EMA Cho ADC</option>
+              <option value="web_dash">HTML/JS Giao Diện Web Dashboard MQTT</option>
+            </select>
+            <pre id="snippet-code-box" class="p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[11px] h-[215px] overflow-auto"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SPACE 3: THIẾT BỊ & SỬA CHỮA (EQUIPMENT, CASE LOG CSV, EQUIVALENTS)
+    ====================================================================== -->
+    <section id="space-repair" class="space-section hidden space-y-6">
+      <!-- Part 1: 5 Essential Lab & Repair Equipment Guides -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">🧰 Thiết Bị Đo Kiểm, Hàn Khò & Bảo Vệ An Toàn Xưởng</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Quy trình thao tác chuẩn xác giúp tránh nổ tụ, cháy que đo và hư hỏng IC dán khi sửa board.</p>
+        </div>
+        <div id="equipment-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Part 2: Repair Case Log with Edit/Delete/Search & CSV Export (Upgrade 3) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg">📒 Sổ Tay Ca Sửa Thực Tế (Repair Case Log)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lưu trữ bệnh án board mạch, nguyên nhân gốc rễ, linh kiện thay thế và xuất CSV báo cáo.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="case-search-input" oninput="renderCaseLogTable()" placeholder="🔍 Tìm mã lỗi, tên board..." class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+            <button onclick="exportCaseLogCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <span>📥</span><span>Xuất Ca Sửa (.CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="saveCaseItem(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+          <input type="hidden" id="case-edit-id" value="" />
+          <input id="case-device" required placeholder="Thiết bị / Board (VD: Bếp từ Midea)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          <input id="case-symptom" required placeholder="Hiện tượng / Mã lỗi (VD: Báo E0, không nhận nồi)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          <input id="case-cause" required placeholder="Nguyên nhân hỏng (VD: Đứt R510 820kΩ hồi tiếp)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          <input id="case-fix" required placeholder="Linh kiện thay (VD: Thay R 820k 1W + tụ 5µF)" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          <select id="case-result" class="px-2.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold">
+            <option value="Hoàn thành">✅ Hoàn thành</option>
+            <option value="Chờ linh kiện">⏳ Chờ linh kiện</option>
+          </select>
+          <div class="flex gap-1">
+            <button type="submit" id="case-submit-btn" class="flex-1 px-3 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold">+ Ghi ca</button>
+            <button type="button" id="case-cancel-btn" onclick="resetCaseForm()" class="hidden px-2.5 py-2 rounded-lg bg-slate-300 dark:bg-slate-700 font-bold">✕</button>
+          </div>
+        </form>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 uppercase font-bold">
+              <tr>
+                <th class="p-2.5">Ngày</th>
+                <th class="p-2.5">Thiết bị / Board</th>
+                <th class="p-2.5">Hiện tượng / Mã lỗi</th>
+                <th class="p-2.5">Nguyên nhân gốc</th>
+                <th class="p-2.5">Giải pháp & Linh kiện</th>
+                <th class="p-2.5">Kết quả</th>
+                <th class="p-2.5 text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="case-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part 3: Component Equivalent & Pinout Reference Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg">🔄 Bảng Tra Mã Linh Kiện Thay Thế & Sơ Đồ Chân Tương Đương</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tra cứu nhanh MOSFET, IGBT, IC nguồn xung, Opto, Diode xung khi sửa mạch không có sẵn mã gốc.</p>
+          </div>
+          <input id="equiv-search-input" oninput="renderEquivalentTable()" placeholder="🔍 Tìm mã linh kiện (VD: PC817, VIPer22A, 40N60...)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs w-full sm:w-72" />
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 uppercase font-bold">
+              <tr>
+                <th class="p-2.5">Mã gốc</th>
+                <th class="p-2.5">Loại & Thông số</th>
+                <th class="p-2.5">Sơ đồ chân (Pinout)</th>
+                <th class="p-2.5">Mã thay thế tương đương</th>
+                <th class="p-2.5">Lưu ý khi thay</th>
+              </tr>
+            </thead>
+            <tbody id="equiv-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SPACE 4: ÔN TẬP & PHỎNG VẤN (FLASHCARDS 3D, SRS, MOCK EXAM, INTERVIEW)
+    ====================================================================== -->
+    <section id="space-review" class="space-section hidden space-y-6">
+      <!-- Top Mode Switcher -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">🧠 Trung Tâm Ôn Tập Spaced Repetition & Phỏng Vấn Kỹ Sư</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ghi nhớ sâu kiến thức mạch điện với thẻ 3D (1-3-7-14 ngày), thi thử tính giờ & 16 câu hỏi phỏng vấn thực tế.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button onclick="switchReviewTab('flashcards')" id="rev-tab-flashcards" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">🃏 Flashcards 3D & SRS</button>
+          <button onclick="switchReviewTab('exam')" id="rev-tab-exam" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">⏱️ Thi Thử & Phân Tích</button>
+          <button onclick="switchReviewTab('interview')" id="rev-tab-interview" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">💼 16 Câu Phỏng Vấn</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: 3D Flashcards & Spaced Repetition (1-3-7-14 days) -->
+      <div id="rev-view-flashcards" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex items-center justify-between text-xs">
+            <span id="fc-counter" class="font-mono font-bold text-slate-500">Thẻ 1 / 20</span>
+            <span id="fc-srs-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">Mức SRS: Mới (1 ngày)</span>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
+            <div id="fc-card-inner" class="transform-style-3d relative w-full min-h-[260px] sm:min-h-[300px]">
+              <!-- Front -->
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 sm:p-8 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-emerald-400 font-bold">
+                  <span id="fc-category">Chặng 1 • Linh kiện</span>
+                  <span>Chạm để lật đáp án ↻</span>
+                </div>
+                <div id="fc-front-text" class="text-lg sm:text-2xl font-extrabold text-center my-auto leading-snug"></div>
+                <div class="text-center text-[11px] text-slate-400">Câu hỏi phỏng vấn & thực hành nhanh</div>
+              </div>
+              <!-- Back -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-950 to-slate-900 text-white p-6 sm:p-8 border border-emerald-500/40 shadow-lg flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-amber-300 font-bold">
+                  <span>💡 Giải thích chuẩn kỹ sư</span>
+                  <span>Chạm để quay lại ↺</span>
+                </div>
+                <div id="fc-back-text" class="text-sm sm:text-base text-slate-100 my-auto leading-relaxed"></div>
+                <div class="text-center text-[11px] text-emerald-300">Đánh giá độ nhớ bên dưới để xếp lịch SRS</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SRS Rating Buttons -->
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="rateFlashcard(1)" class="p-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-bold">
+              Quên (1 ngày)
+            </button>
+            <button onclick="rateFlashcard(3)" class="p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-bold">
+              Hơi nhớ (3 ngày)
+            </button>
+            <button onclick="rateFlashcard(7)" class="p-2.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-bold">
+              Nhớ tốt (7 ngày)
+            </button>
+            <button onclick="rateFlashcard(14)" class="p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+              Thành thạo (14 ngày)
+            </button>
+          </div>
+        </div>
+
+        <!-- SRS Schedule Summary -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm">📅 Lịch Ôn Lặp Lại Thông Minh (SRS)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Hệ thống tự động giãn cách chu kỳ 1 – 3 – 7 – 14 ngày dựa trên mức độ thành thạo của bạn.</p>
+          <div id="srs-stats-box" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Timed Mock Exam & 4-Domain Bar Chart -->
+      <div id="rev-view-exam" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base">⏱️ Đề Thi Sát Hạch Kỹ Sư Phần Cứng (12 Câu Tổng Hợp 4 Chặng)</h3>
+              <p class="text-xs text-slate-500">Thời gian 10 phút • Phân tích biểu đồ năng lực theo 4 mảng sau khi nộp bài.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="exam-timer" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 font-mono text-sm font-bold">10:00</span>
+              <button onclick="startMockExam()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Làm đề mới</button>
+              <button onclick="submitMockExam()" id="exam-submit-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Nộp bài</button>
+            </div>
+          </div>
+
+          <!-- Exam Result & 4-Domain Bar Chart -->
+          <div id="exam-result-panel" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div id="exam-score-headline" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400"></div>
+              <div class="text-xs text-slate-500">Biểu đồ năng lực theo 4 mảng chuyên môn:</div>
+            </div>
+            <div id="exam-domain-chart" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div id="exam-questions-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Wrong Questions Bank -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm">📌 Danh Sách Câu Sai Cần Ôn Lại (<span id="wrong-count">0</span>)</h3>
+            <button onclick="clearWrongQuestions()" class="text-xs text-rose-500 hover:underline font-semibold">Xóa danh sách đã thuộc</button>
+          </div>
+          <div id="wrong-questions-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 16 Engineer Interview Questions -->
+      <div id="rev-view-interview" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg">💼 16 Câu Hỏi Phỏng Vấn Kỹ Sư Phần Cứng, PCB & Sửa Board</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Bấm vào từng câu để xem cấu trúc trả lời ghi điểm trực tiếp với Trưởng phòng R&D / Kỹ thuật.</p>
+        </div>
+        <div id="interview-accordion" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (4 LARGE 1-TAP BUTTONS) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.08)]" aria-label="Điều hướng di động">
+    <button onclick="switchSpace('learn')" id="nav-mob-learn" class="mob-nav-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition">
+      <span class="text-lg leading-none">🎓</span>
+      <span>Học Tập</span>
+    </button>
+    <button onclick="switchSpace('workbench')" id="nav-mob-workbench" class="mob-nav-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition">
+      <span class="text-lg leading-none">🛠️</span>
+      <span>Bàn Kỹ Sư</span>
+    </button>
+    <button onclick="switchSpace('repair')" id="nav-mob-repair" class="mob-nav-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition">
+      <span class="text-lg leading-none">🧰</span>
+      <span>Sửa Chữa</span>
+    </button>
+    <button onclick="switchSpace('review')" id="nav-mob-review" class="mob-nav-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition">
+      <span class="text-lg leading-none">🧠</span>
+      <span>Ôn & PV</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL: TÀI KHOẢN & FIREBASE CLOUD ĐA NGƯỜI DÙNG (UPGRADE 1 & 2)
+  ====================================================================== -->
+  <div id="cloud-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold flex items-center gap-2">
+            <span>☁️ Tài Khoản & Đồng Bộ Firebase Cloud</span>
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Hợp nhất thông minh (Smart Merge) tiến độ học, ghi chú, BOM, Bring-up & Ca sửa theo từng tài khoản riêng biệt.
+          </p>
+        </div>
+        <button onclick="closeCloudModal()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- Current Sync Status Box -->
+      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+        <div class="text-xs space-y-0.5">
+          <div class="font-bold text-slate-700 dark:text-slate-200">Trạng thái hiện tại: <span id="modal-sync-label" class="text-emerald-600 dark:text-emerald-400">Chế độ cục bộ</span></div>
+          <div id="modal-user-email" class="text-slate-500 font-mono">Chưa đăng nhập tài khoản Cloud</div>
+        </div>
+        <button onclick="forceManualSync()" id="modal-sync-now-btn" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
+          Đồng bộ ngay
+        </button>
+      </div>
+
+      <!-- Logged-in Account Panel -->
+      <div id="cloud-logged-in-box" class="hidden space-y-3">
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-200">
+          ✅ Dữ liệu của bạn đang được bảo vệ riêng tư tại <code class="font-mono font-bold">users/{uid}</code> trên Cloud Firestore. Khi đăng xuất, toàn bộ bộ nhớ đệm cục bộ sẽ được dọn sạch để tránh lẫn dữ liệu người khác.
+        </div>
+        <button onclick="handleFirebaseLogout()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+          Đăng xuất & Làm sạch phiên cục bộ
+        </button>
+      </div>
+
+      <!-- Auth Form (Email/Password + Google Sign-In + Reset Password) -->
+      <div id="cloud-auth-box" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label class="block text-slate-500 mb-1 font-semibold">Email kỹ sư</label>
+            <input id="auth-email" type="email" placeholder="kysu@xuongmach.vn" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-slate-500 mb-1 font-semibold">Mật khẩu (≥ 6 ký tự)</label>
+            <input id="auth-password" type="password" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+          <button onclick="handleFirebaseEmailLogin()" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold">
+            Đăng nhập
+          </button>
+          <button onclick="handleFirebaseEmailRegister()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+            Đăng ký mới
+          </button>
+          <button onclick="handleFirebaseResetPassword()" class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold">
+            Quên mật khẩu
+          </button>
+        </div>
+        <button onclick="handleFirebaseGoogleLogin()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+          <span>Tiếp tục với Google Sign-In</span>
+        </button>
+      </div>
+
+      <!-- Quick Firebase Config & Security Rules Section -->
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">⚙️ Cấu hình nhanh firebaseConfig</span>
+          <button onclick="copyFirestoreRules()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold hover:bg-amber-500/25">
+            📋 Copy Firestore Rules
+          </button>
+        </div>
+        <textarea id="firebase-config-input" rows="5" placeholder='Dán JSON firebaseConfig từ Firebase Console vào đây:
+{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px]"></textarea>
+        <div class="flex gap-2 text-xs">
+          <button onclick="saveFirebaseConfigFromUI()" class="flex-1 py-2 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-bold">
+            Lưu & Kết nối Firebase
+          </button>
+          <button onclick="clearFirebaseConfig()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold">
+            Xóa cấu hình
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER (NO alert() USED ANYWHERE) -->
+  <div id="toast-container" class="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- =====================================================================
+       FIREBASE COMPAT SDK (AUTH + FIRESTORE) & FULL APPLICATION LOGIC
+  ====================================================================== -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. STATE MANAGEMENT, DEFAULT DATA & SMART MERGE ENGINE (UPGRADE 1 & 2)
+    ========================================================================= */
+    const LOCAL_STATE_KEY = 'xuongmach_pro_state_v4';
+    const FB_CONFIG_KEY = 'xuongmach_firebase_config_v4';
+
+    function createEmptyState() {
+      return {
+        updatedAt: 0,
+        completedLessons: [],
+        lessonNotes: {},
+        lessonChecks: {},
+        quizScores: {},
+        bomItems: [
+          { id: 'b1', ref: 'U1', value: 'ESP32-S3-WROOM-1-N8', pkg: 'SMD-Module', alt: 'ESP32-S3-WROOM-1-N16', qty: 1, price: 68000 },
+          { id: 'b2', ref: 'U2', value: 'XL1509-5.0E1 Buck 2A', pkg: 'SOP-8', alt: 'LM2596S-5.0', qty: 1, price: 6500 },
+          { id: 'b3', ref: 'U3', value: 'AMS1117-3.3 LDO', pkg: 'SOT-223', alt: 'RT9193-33GB', qty: 1, price: 2200 },
+          { id: 'b4', ref: 'OK1-OK4', value: 'EL817C Optocoupler', pkg: 'SOP-4', alt: 'PC817C / TLP521', qty: 4, price: 1500 },
+          { id: 'b5', ref: 'R1-R8', value: '10kΩ 1% 1/10W', pkg: '0603', alt: 'RC0603FR-0710KL', qty: 8, price: 120 },
+          { id: 'b6', ref: 'C1-C6', value: '100nF 50V X7R', pkg: '0603', alt: 'CL10B104KB8NNNC', qty: 6, price: 180 }
+        ],
+        bringupLogs: [
+          { id: 'bu1', time: '28/11/2026 09:15', board: 'MainCtrl_v1.2', rail: '+12V_IN', measured: '12.04V / 12mA', status: 'PASS', note: 'Không chạm chập, dòng tĩnh chuẩn' },
+          { id: 'bu2', time: '28/11/2026 09:22', board: 'MainCtrl_v1.2', rail: '+3V3_MCU', measured: '3.31V / 34mA', status: 'PASS', note: 'Nhiễu gợn < 18mVpp trên Oscillo' }
+        ],
+        caseLogs: [
+          { id: 'cs1', date: '26/11/2026', device: 'Bếp từ đôi Sunhouse', symptom: 'Báo lỗi E0, kêu tít không nóng', cause: 'Đứt điện trở hồi tiếp nhận nồi 820kΩ (R14) và tụ lọc 5µF/400V giảm còn 1.8µF', fix: 'Thay R14 820kΩ 1W + Tụ MKP 5µF 400V', result: 'Hoàn thành' },
+          { id: 'cs2', date: '27/11/2026', device: 'Nguồn tổ ong 24V-10A MeanWell', symptom: 'Mất nguồn ra, cầu chì nổ đen', cause: 'Chập MOSFET công suất 13N60 kéo chết IC dao động UC3842 và R cảm dòng 0.22Ω', fix: 'Thay UC3842 + 13N60 + R 0.22Ω 2W, thử qua bóng đèn 60W OK', result: 'Hoàn thành' }
+        ],
+        srsProgress: {},
+        wrongQuestions: []
+      };
+    }
+
+    let appState = loadLocalState();
+    let currentSpace = 'learn';
+    let currentStageFilter = 1;
+    let activeLessonId = 1;
+    let deferredInstallPrompt = null;
+
+    // Firebase Runtime Variables
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let currentUser = null;
+    let pendingCloudSync = false;
+    let syncDebounceTimer = null;
+    let lastSyncedTimeStr = '';
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STATE_KEY);
+        if (!raw) return createEmptyState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(createEmptyState(), parsed);
+      } catch (e) {
+        return createEmptyState();
+      }
+    }
+
+    function saveState(triggerCloud = true) {
+      appState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('LocalStorage error:', e);
+      }
+      if (triggerCloud && currentUser && fbDb) {
+        scheduleCloudSync();
+      }
+    }
+
+    /* =========================================================================
+       2. TOAST NOTIFICATION & CSV EXPORT ENGINE (UPGRADE 3)
+    ========================================================================= */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-400',
+        warn: 'bg-amber-500 text-slate-950 border-amber-300',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function downloadCsvFile(filename, headers, rows) {
+      const escapeCell = (val) => {
+        const str = String(val ?? '').replace(/"/g, '""');
+        return `"${str}"`;
+      };
+      const csvLines = [
+        headers.map(escapeCell).join(','),
+        ...rows.map(row => row.map(escapeCell).join(','))
+      ];
+      // Add UTF-8 BOM (\uFEFF) so Microsoft Excel opens Vietnamese characters cleanly
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Đã xuất bảng tính ${filename}`, 'success');
+    }
+
+    function copyTextSafe(text, successMsg = 'Đã sao chép vào bộ nhớ tạm!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, hãy bôi đen và Ctrl+C', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       3. FIREBASE AUTH, FIRESTORE SMART MERGE & OFFLINE QUEUE (UPGRADE 1 & 2)
+    ========================================================================= */
+    function updateCloudPillUI(mode, detailText = '') {
+      const dot = document.getElementById('cloud-dot');
+      const text = document.getElementById('cloud-status-text');
+      const badge = document.getElementById('cloud-user-badge');
+      const modalLabel = document.getElementById('modal-sync-label');
+
+      dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ';
+      if (mode === 'local') {
+        dot.className += 'bg-slate-400';
+        text.textContent = 'Chế độ cục bộ';
+        badge.classList.add('hidden');
+        if (modalLabel) modalLabel.textContent = 'Chế độ cục bộ (Chưa đăng nhập)';
+      } else if (mode === 'syncing') {
+        dot.className += 'bg-amber-400 animate-soft-pulse';
+        text.textContent = 'Đang lưu Cloud...';
+        badge.classList.remove('hidden');
+        badge.textContent = 'Sync';
+        if (modalLabel) modalLabel.textContent = 'Đang lưu lên Cloud Firestore...';
+      } else if (mode === 'synced') {
+        dot.className += 'bg-emerald-500';
+        text.textContent = `Đã đồng bộ ${detailText}`;
+        badge.classList.remove('hidden');
+        badge.textContent = 'Cloud';
+        if (modalLabel) modalLabel.textContent = `Đã đồng bộ lúc ${detailText}`;
+      } else if (mode === 'offline') {
+        dot.className += 'bg-rose-500 animate-soft-pulse';
+        text.textContent = 'Ngoại tuyến (Chờ mạng)';
+        badge.classList.remove('hidden');
+        badge.textContent = 'Queue';
+        if (modalLabel) modalLabel.textContent = 'Ngoại tuyến — Đang xếp hàng chờ mạng';
+      }
+    }
+
+    function initFirebaseFromStorage() {
+      const savedCfg = localStorage.getItem(FB_CONFIG_KEY);
+      if (savedCfg) {
+        document.getElementById('firebase-config-input').value = savedCfg;
+        try {
+          const cfg = JSON.parse(savedCfg);
+          if (!fbApp) {
+            fbApp = firebase.initializeApp(cfg);
+            fbAuth = firebase.auth();
+            fbDb = firebase.firestore();
+            attachAuthObserver();
+          }
+        } catch (err) {
+          console.error('Firebase init error:', err);
+          showToast('Cấu hình Firebase chưa hợp lệ, đang chạy cục bộ', 'warn');
+        }
+      }
+      if (!navigator.onLine && currentUser) {
+        updateCloudPillUI('offline');
+      }
+    }
+
+    function attachAuthObserver() {
+      if (!fbAuth) return;
+      fbAuth.onAuthStateChanged(async (user) => {
+        currentUser = user;
+        const loggedInBox = document.getElementById('cloud-logged-in-box');
+        const authBox = document.getElementById('cloud-auth-box');
+        const emailLabel = document.getElementById('modal-user-email');
+        const syncNowBtn = document.getElementById('modal-sync-now-btn');
+
+        if (user) {
+          loggedInBox.classList.remove('hidden');
+          authBox.classList.add('hidden');
+          syncNowBtn.classList.remove('hidden');
+          emailLabel.textContent = `${user.email || user.displayName} (UID: ${user.uid.slice(0, 8)}...)`;
+          await performSmartMergeWithCloud(user.uid);
+        } else {
+          loggedInBox.classList.add('hidden');
+          authBox.classList.remove('hidden');
+          syncNowBtn.classList.add('hidden');
+          emailLabel.textContent = 'Chưa đăng nhập tài khoản Cloud';
+          updateCloudPillUI('local');
+        }
+      });
+    }
+
+    // Smart Merge: Combine local guest progress/notes/BOM/logs with Cloud user data cleanly
+    async function performSmartMergeWithCloud(uid) {
+      if (!fbDb) return;
+      if (!navigator.onLine) {
+        pendingCloudSync = true;
+        updateCloudPillUI('offline');
+        return;
+      }
+      updateCloudPillUI('syncing');
+      try {
+        const docRef = fbDb.collection('users').doc(uid);
+        const snap = await docRef.get();
+        const cloudData = snap.exists ? snap.data() : null;
+
+        if (cloudData) {
+          // 1. Merge completedLessons (Union)
+          const mergedLessons = Array.from(new Set([
+            ...(cloudData.completedLessons || []),
+            ...(appState.completedLessons || [])
+          ]));
+
+          // 2. Merge lessonNotes (Keep longer / non-empty notes)
+          const mergedNotes = Object.assign({}, cloudData.lessonNotes || {});
+          Object.entries(appState.lessonNotes || {}).forEach(([k, v]) => {
+            if (v && (!mergedNotes[k] || v.length > mergedNotes[k].length)) {
+              mergedNotes[k] = v;
+            }
+          });
+
+          // 3. Merge Arrays by unique ID (BOM, Bring-up, Case Logs)
+          const mergeById = (arrA = [], arrB = []) => {
+            const map = new Map();
+            arrA.forEach(item => map.set(item.id, item));
+            arrB.forEach(item => map.set(item.id, item));
+            return Array.from(map.values());
+          };
+
+          appState.completedLessons = mergedLessons;
+          appState.lessonNotes = mergedNotes;
+          appState.lessonChecks = Object.assign({}, cloudData.lessonChecks || {}, appState.lessonChecks || {});
+          appState.quizScores = Object.assign({}, cloudData.quizScores || {}, appState.quizScores || {});
+          appState.bomItems = mergeById(cloudData.bomItems, appState.bomItems);
+          appState.bringupLogs = mergeById(cloudData.bringupLogs, appState.bringupLogs);
+          appState.caseLogs = mergeById(cloudData.caseLogs, appState.caseLogs);
+          appState.srsProgress = Object.assign({}, cloudData.srsProgress || {}, appState.srsProgress || {});
+        }
+
+        // Write merged state back to Firestore users/{uid}
+        appState.updatedAt = Date.now();
+        await docRef.set(appState, { merge: true });
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+
+        const now = new Date();
+        lastSyncedTimeStr = now.toTimeString().slice(0, 5);
+        pendingCloudSync = false;
+        updateCloudPillUI('synced', lastSyncedTimeStr);
+        refreshAllViews();
+        showToast('Đã hợp nhất & đồng bộ dữ liệu Cloud thành công!', 'success');
+      } catch (err) {
+        console.error('Smart merge error:', err);
+        pendingCloudSync = true;
+        updateCloudPillUI('offline');
+        showToast('Lỗi kết nối Cloud, đã lưu tạm hàng đợi offline', 'warn');
+      }
+    }
+
+    function scheduleCloudSync() {
+      if (!currentUser || !fbDb) return;
+      if (!navigator.onLine) {
+        pendingCloudSync = true;
+        updateCloudPillUI('offline');
+        return;
+      }
+      updateCloudPillUI('syncing');
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(async () => {
+        try {
+          await fbDb.collection('users').doc(currentUser.uid).set(appState, { merge: true });
+          const now = new Date();
+          lastSyncedTimeStr = now.toTimeString().slice(0, 5);
+          pendingCloudSync = false;
+          updateCloudPillUI('synced', lastSyncedTimeStr);
+        } catch (e) {
+          pendingCloudSync = true;
+          updateCloudPillUI('offline');
+        }
+      }, 900);
+    }
+
+    function forceManualSync() {
+      if (currentUser) performSmartMergeWithCloud(currentUser.uid);
+    }
+
+    // Listen to browser network recovery
+    window.addEventListener('online', () => {
+      if (currentUser && (pendingCloudSync || fbDb)) {
+        showToast('Đã có mạng trở lại — đang đồng bộ dữ liệu lên Cloud...', 'info');
+        performSmartMergeWithCloud(currentUser.uid);
+      }
+    });
+    window.addEventListener('offline', () => {
+      if (currentUser) {
+        updateCloudPillUI('offline');
+        showToast('Mất kết nối mạng — dữ liệu sẽ tự động đồng bộ khi có mạng', 'warn');
+      }
+    });
+
+    // Modal & Auth Actions
+    function openCloudModal() {
+      document.getElementById('cloud-modal').classList.remove('hidden');
+    }
+    function closeCloudModal() {
+      document.getElementById('cloud-modal').classList.add('hidden');
+    }
+
+    function saveFirebaseConfigFromUI() {
+      const raw = document.getElementById('firebase-config-input').value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) throw new Error('Thiếu apiKey hoặc projectId');
+        localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+        if (!fbApp) {
+          fbApp = firebase.initializeApp(parsed);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          attachAuthObserver();
+        }
+        showToast('Đã lưu cấu hình Firebase! Bạn có thể đăng nhập ngay.', 'success');
+      } catch (e) {
+        showToast('JSON firebaseConfig không hợp lệ. Hãy kiểm tra lại dấu ngoặc.', 'error');
+      }
+    }
+
+    function clearFirebaseConfig() {
+      localStorage.removeItem(FB_CONFIG_KEY);
+      document.getElementById('firebase-config-input').value = '';
+      showToast('Đã xóa cấu hình Firebase cục bộ', 'info');
+    }
+
+    function copyFirestoreRules() {
+      const rules = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}`;
+      copyTextSafe(rules, 'Đã sao chép Firestore Security Rules!');
+    }
+
+    async function handleFirebaseEmailLogin() {
+      if (!fbAuth) return showToast('Vui lòng dán firebaseConfig bên dưới trước khi đăng nhập', 'warn');
+      const email = document.getElementById('auth-email').value.trim();
+      const pass = document.getElementById('auth-password').value;
+      if (!email || !pass) return showToast('Nhập đầy đủ Email và Mật khẩu', 'warn');
+      try {
+        await fbAuth.signInWithEmailAndPassword(email, pass);
+        closeCloudModal();
+      } catch (e) {
+        showToast('Đăng nhập thất bại: ' + e.message, 'error');
+      }
+    }
+
+    async function handleFirebaseEmailRegister() {
+      if (!fbAuth) return showToast('Vui lòng dán firebaseConfig bên dưới trước khi đăng ký', 'warn');
+      const email = document.getElementById('auth-email').value.trim();
+      const pass = document.getElementById('auth-password').value;
+      if (!email || pass.length < 6) return showToast('Mật khẩu cần tối thiểu 6 ký tự', 'warn');
+      try {
+        await fbAuth.createUserWithEmailAndPassword(email, pass);
+        showToast('Tạo tài khoản thành công! Đang hợp nhất dữ liệu học thử...', 'success');
+        closeCloudModal();
+      } catch (e) {
+        showToast('Lỗi đăng ký: ' + e.message, 'error');
+      }
+    }
+
+    async function handleFirebaseGoogleLogin() {
+      if (!fbAuth) return showToast('Vui lòng dán firebaseConfig bên dưới trước khi dùng Google Sign-In', 'warn');
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await fbAuth.signInWithPopup(provider);
+        closeCloudModal();
+      } catch (e) {
+        showToast('Lỗi Google Sign-In: ' + e.message, 'error');
+      }
+    }
+
+    async function handleFirebaseResetPassword() {
+      if (!fbAuth) return showToast('Vui lòng cấu hình Firebase trước', 'warn');
+      const email = document.getElementById('auth-email').value.trim();
+      if (!email) return showToast('Nhập địa chỉ Email cần khôi phục mật khẩu', 'warn');
+      try {
+        await fbAuth.sendPasswordResetEmail(email);
+        showToast('Đã gửi email đặt lại mật khẩu! Kiểm tra hộp thư của bạn.', 'success');
+      } catch (e) {
+        showToast('Không thể gửi email: ' + e.message, 'error');
+      }
+    }
+
+    async function handleFirebaseLogout() {
+      if (!fbAuth) return;
+      try {
+        await fbAuth.signOut();
+        // Clean local cache upon logout so next user on shared PC doesn't mix data
+        localStorage.removeItem(LOCAL_STATE_KEY);
+        appState = createEmptyState();
+        refreshAllViews();
+        showToast('Đã đăng xuất & làm sạch dữ liệu phiên trên máy này', 'info');
+      } catch (e) {
+        showToast('Lỗi đăng xuất: ' + e.message, 'error');
+      }
+    }
+
+    /* =========================================================================
+       4. 114 PRACTICAL LESSONS CURRICULUM GENERATOR (4 STAGES: 29 + 28 + 29 + 28)
+    ========================================================================= */
+    const STAGE_TOPICS = {
+      1: [
+        ['Điện áp, Dòng điện, Công suất & Định luật Ohm thực chiến', 'Nền tảng', 'ohm'],
+        ['Điện trở băng màu, SMD 3-4 số, EIA-96 & Công suất chịu tải', 'Nền tảng', 'resistor'],
+        ['Cầu chia áp, Điện trở kéo lên (Pull-up) & Kéo xuống (Pull-down)', 'Nền tảng', 'divider'],
+        ['Tụ điện gốm MLCC, Tụ hóa, Tụ Film X2/Y2 & Chỉ số ESR', 'Nền tảng', 'capacitor'],
+        ['Tụ lọc nguồn, Tụ Bypass 100nF & Hiện tượng suy giảm điện dung', 'Thực chiến', 'capacitor'],
+        ['Cuộn cảm, Biến áp xung & Hiện tượng tự cảm chống đổi dòng', 'Nền tảng', 'inductor'],
+        ['Diode chỉnh lưu 1N4007, Diode xung nhanh FR107 & Schottky SS34', 'Nền tảng', 'diode'],
+        ['Diode Zener ổn áp & Diode TVS chống xung sét ESD', 'Thực chiến', 'diode'],
+        ['Transistor BJT NPN/PNP (C1815, A1015, S8050) làm khóa đóng cắt', 'Nền tảng', 'bjt'],
+        ['Tính toán phân cực BJT kích Relay 12V & Diode dập xung ngược', 'Thực chiến', 'bjt'],
+        ['MOSFET kênh N & kênh P (AO3400, IRF540N, IRF9540): Vgs(th) & Rds(on)', 'Thực chiến', 'mosfet'],
+        ['Mạch kích Gate MOSFET tốc độ cao & Trở xả G-S 10kΩ chống tự kích', 'Chuyên sâu', 'mosfet'],
+        ['IGBT công suất trong bếp từ, máy hàn & biến tần công nghiệp', 'Chuyên sâu', 'mosfet'],
+        ['Triac BT136, BTA16 & Opto Triac MOC3021 điều khiển tải AC 220V', 'Thực chiến', 'opto'],
+        ['Optocoupler PC817: Tỷ số truyền dòng CTR & Cách ly tín hiệu/hồi tiếp', 'Thực chiến', 'opto'],
+        ['IC ổn áp tuyến tính 7805, AMS1117-3.3 & Tính tản nhiệt thực tế', 'Nền tảng', 'buck'],
+        ['IC nguồn hạ áp Buck (LM2596, XL1509, MP1584) & Chọn cuộn cảm', 'Thực chiến', 'buck'],
+        ['IC nguồn tăng áp Boost (MT3608, XL6009) & Nguyên lý tích năng lượng', 'Thực chiến', 'buck'],
+        ['Op-Amp LM358: Mạch so sánh điện áp & Khuếch đại cảm biến dòng Shunt', 'Chuyên sâu', 'opamp'],
+        ['IC tham chiếu điện áp TL431 trong mạch hồi tiếp nguồn xung', 'Chuyên sâu', 'opto'],
+        ['Cảm biến nhiệt NTC, PTC, DS18B20 & Mạch đọc nhiệt độ chính xác', 'Nền tảng', 'divider'],
+        ['Pin Li-ion 18650, LiFePO4 & Mạch sạc TP4056 + Bảo vệ BMS DW01', 'Thực chiến', 'buck'],
+        ['Sử dụng Đồng hồ Vạn năng (VOM): Đo thông mạch, Diode, Ohm & Tụ', 'Nền tảng', 'vom'],
+        ['Kỹ thuật đo sụt áp trực tiếp trên mạch sống & Dò chạm chập Vcc-GND', 'Thực chiến', 'vom'],
+        ['Làm chủ Máy hiện sóng (Oscilloscope): Trigger, Probe 10X & Đo Ripple', 'Thực chiến', 'scope'],
+        ['Máy cấp nguồn DC có giới hạn dòng (CC/CV): Bí quyết dò linh kiện nóng', 'Thực chiến', 'vom'],
+        ['Kỹ thuật hàn chì, hàn thiếc kem, khò nhiệt & Vệ sinh Flux chuẩn sạch', 'Nền tảng', 'vom'],
+        ['Đọc Datasheet linh kiện: Bóc tách thông số sinh tử (SOA, Thermal, Curve)', 'Thực chiến', 'mosfet'],
+        ['Tổng kết Chặng 1: Phân tích sơ đồ khối & Đo kiểm toàn diện board nguồn', 'Chuyên sâu', 'buck']
+      ],
+      2: [
+        ['Quy trình thiết kế phần cứng chuẩn từ Ý tưởng → Schematic → PCB → PCBA', 'Nền tảng', 'pcb'],
+        ['Quản lý thư viện Symbol & Footprint chuẩn IPC-7351 tránh sai chân', 'Nền tảng', 'pcb'],
+        ['Vẽ Sơ đồ nguyên lý (Schematic) sạch, phân khối chức năng & Net Label', 'Nền tảng', 'pcb'],
+        ['Kiểm tra quy tắc điện ERC & Gán mã linh kiện BOM ngay từ Schematic', 'Nền tảng', 'pcb'],
+        ['Chọn kích thước linh kiện dán SMD (0402, 0603, 0805, 1206) phù hợp sản xuất', 'Nền tảng', 'pcb'],
+        ['Bố trí linh kiện (Placement) tối ưu luồng tín hiệu & Tản nhiệt công suất', 'Thực chiến', 'pcb'],
+        ['Thiết kế mạch nguồn Buck/Boost trên PCB: Thu nhỏ vòng lặp dòng cao (Hot Loop)', 'Chuyên sâu', 'buck'],
+        ['Độ rộng đường mạch theo dòng điện (IPC-2221) & Kỹ thuật phủ đồng Polygon', 'Thực chiến', 'pcb'],
+        ['Via nối tầng, Thermal Relief pad hàn & Via tản nhiệt dưới bụng IC', 'Thực chiến', 'pcb'],
+        ['Phân tách Ground (AGND vs DGND) & Kỹ thuật nối đất một điểm Star Ground', 'Chuyên sâu', 'pcb'],
+        ['Thiết kế PCB 4 lớp (Signal - GND - PWR - Signal) chống nhiễu EMI vượt trội', 'Chuyên sâu', 'pcb'],
+        ['Khe hở cách điện Creepage & Clearance + Rãnh khoét (Slot) vùng 220VAC', 'Chuyên sâu', 'opto'],
+        ['Bố trí Anten PCB / Module WiFi-BLE-LoRa: Vùng cấm đồng (Keepout Zone)', 'Thực chiến', 'rf'],
+        ['Chống nhiễu ESD, Surge & Lọc nhiễu nguồn đầu vào bằng Ferrite Bead + TVS', 'Thực chiến', 'diode'],
+        ['Thiết kế mạch giao tiếp RS485 công nghiệp: Trở đầu cuối 120Ω & Bias', 'Thực chiến', 'rs485'],
+        ['Thiết kế mạch điều khiển Relay/Triac công suất cách ly hoàn toàn', 'Thực chiến', 'opto'],
+        ['Silkscreen chuyên nghiệp: Ký hiệu cực tính Diode, Tụ, chân 1 IC & Testpoint', 'Nền tảng', 'pcb'],
+        ['Thiết kế Panel ghép mạch (V-cut / Stamp Holes) & Fiducial Mark cho máy gắp', 'Thực chiến', 'pcb'],
+        ['Kiểm tra lỗi thiết kế DRC (Design Rule Check) triệt để trước khi xuất file', 'Nền tảng', 'pcb'],
+        ['Xuất bộ file Gerber, Drill (Excellon), BOM & Pick-and-Place (CPL)', 'Nền tảng', 'pcb'],
+        ['Đặt mạch in PCB & Linh kiện trên JLCPCB / PCBWay tối ưu chi phí', 'Thực chiến', 'pcb'],
+        ['Quy trình lắp ráp mẫu (Hand Soldering & Stencil Reflow) tại xưởng', 'Thực chiến', 'vom'],
+        ['Quy trình cấp nguồn lần đầu (Board Bring-up) chống cháy nổ 5 bước', 'Thực chiến', 'vom'],
+        ['Gỡ lỗi phần cứng (Hardware Debugging): Khi mạch không chạy hoặc treo MCU', 'Chuyên sâu', 'scope'],
+        ['Đo kiểm chất lượng nguồn (Power Integrity) & Sóng hài trên Oscilloscope', 'Chuyên sâu', 'scope'],
+        ['Tối ưu BOM thay thế linh kiện khi đứt chuỗi cung ứng (Second Source)', 'Thực chiến', 'pcb'],
+        ['Đóng gói hồ sơ kỹ thuật sản xuất & Viết tài liệu bàn giao README', 'Nền tảng', 'pcb'],
+        ['Tổng kết Chặng 2: Hoàn thiện dự án board điều khiển công nghiệp 4 kênh', 'Chuyên sâu', 'pcb']
+      ],
+      3: [
+        ['Kiến trúc vi điều khiển ARM Cortex-M (STM32) & ESP32-S3 thực chiến', 'Nền tảng', 'mcu'],
+        ['Cấu hình GPIO, Ngắt ngoài (EXTI) & Chống dội phím bấm bằng phần cứng/mềm', 'Nền tảng', 'mcu'],
+        ['Timer, PWM điều khiển độ sáng LED, tốc độ động cơ DC & Servo', 'Nền tảng', 'mcu'],
+        ['Đọc ADC đa kênh dùng DMA & Bộ lọc nhiễu Kalman / EMA cho cảm biến', 'Thực chiến', 'mcu'],
+        ['Giao tiếp UART không chặn (Non-blocking Ring Buffer) & Xử lý gói tin', 'Thực chiến', 'mcu'],
+        ['Giao tiếp I2C: Pull-up, Xử lý treo Bus I2C (Bus Recovery) & Đọc cảm biến', 'Thực chiến', 'mcu'],
+        ['Giao tiếp SPI tốc độ cao với màn hình TFT, Flash ngoài & ADC rời', 'Thực chiến', 'mcu'],
+        ['Chuẩn công nghiệp RS485 & Lập trình giao thức Modbus RTU Master/Slave', 'Chuyên sâu', 'rs485'],
+        ['Giao tiếp CAN Bus trong ô tô và tự động hóa nhà máy', 'Chuyên sâu', 'rs485'],
+        ['Lập trình đa nhiệm với FreeRTOS: Task, Queue, Semaphore & Mutex', 'Chuyên sâu', 'mcu'],
+        ['Watchdog Timer (IWDG/WWDG) & Cơ chế tự phục hồi khi thiết bị treo', 'Thực chiến', 'mcu'],
+        ['Lưu cấu hình bền vững vào Flash / NVS / EEPROM chống mất dữ liệu khi cúp điện', 'Thực chiến', 'mcu'],
+        ['Thiết kế nguồn siêu tiết kiệm (Deep Sleep / ULP) cho thiết bị IoT chạy Pin', 'Thực chiến', 'buck'],
+        ['Kết nối WiFi ổn định trên ESP32: SmartConfig, WiFiManager & Auto-Reconnect', 'Thực chiến', 'rf'],
+        ['Giao thức MQTT thực chiến: Topic tree, QoS 0/1/2, Retained & Last Will (LWT)', 'Thực chiến', 'rf'],
+        ['Bảo mật IoT với TLS/SSL, Token xác thực & Quản lý chứng chỉ thiết bị', 'Chuyên sâu', 'rf'],
+        ['Cập nhật Firmware từ xa qua mạng (OTA Update) an toàn có Rollback', 'Chuyên sâu', 'rf'],
+        ['Xây dựng Web Server nhúng trên ESP32 cấu hình thông số trực tiếp', 'Thực chiến', 'rf'],
+        ['Kết nối Bluetooth Low Energy (BLE) cấu hình thiết bị qua điện thoại', 'Thực chiến', 'rf'],
+        ['Giao tiếp LoRa / LoRaWAN truyền dữ liệu tầm xa 2–10km cho nông nghiệp', 'Chuyên sâu', 'rf'],
+        ['Đọc cảm biến công nghiệp 4–20mA & 0–10V cách ly quang học', 'Chuyên sâu', 'opamp'],
+        ['Điều khiển động cơ bước (Stepper) & Động cơ không chổi than BLDC', 'Thực chiến', 'mosfet'],
+        ['Thuật toán điều khiển PID ổn định nhiệt độ lò sấy & Tốc độ động cơ', 'Chuyên sâu', 'mcu'],
+        ['Thiết kế Web Dashboard giám sát thời gian thực qua WebSocket & MQTT', 'Thực chiến', 'rf'],
+        ['Ghi dữ liệu vào thẻ nhớ SD & Đồng bộ thời gian thực RTC DS3231 / NTP', 'Nền tảng', 'mcu'],
+        ['Kiểm thử độ bền Firmware (Stress Test 72h) & Phát hiện rò rỉ bộ nhớ Heap', 'Chuyên sâu', 'mcu'],
+        ['Chuẩn hóa cấu trúc thư mục mã nguồn nhúng dễ bảo trì & Nâng cấp', 'Nền tảng', 'mcu'],
+        ['Tích hợp IoT với Home Assistant, Node-RED & Cloud Broker thực tế', 'Thực chiến', 'rf'],
+        ['Tổng kết Chặng 3: Xây dựng hoàn chỉnh hệ thống Gateway IoT công nghiệp', 'Chuyên sâu', 'rs485']
+      ],
+      4: [
+        ['Nguyên tắc an toàn sống còn khi sửa điện 220VAC: Biến áp cách ly & Đèn thử tải', 'Nền tảng', 'ac'],
+        ['Quy trình 6 bước khoanh vùng pan bệnh mọi board mạch từ nguội đến nóng', 'Nền tảng', 'vom'],
+        ['Cấu trúc khối nguồn xung Flyback (VIPer22A, TNY268, LNK306) từ A đến Z', 'Thực chiến', 'ac'],
+        ['Sửa pan nguồn xung mất nguồn hoàn toàn (Nổ cầu chì, chập cầu Diode, chết IC)', 'Thực chiến', 'ac'],
+        ['Sửa pan nguồn xung ra áp thấp, nhấp nháy (Lỗi hồi tiếp TL431 + PC817)', 'Thực chiến', 'opto'],
+        ['Sửa pan nguồn hạ áp trực tiếp dùng tụ CBB22 trong quạt, nồi cơm, công tắc thông minh', 'Nền tảng', 'ac'],
+        ['Cấu tạo & Nguyên lý hoạt động của Bếp từ / Bếp hồng ngoại công suất cao', 'Thực chiến', 'ac'],
+        ['Sửa bếp từ chết IGBT, nổ cầu chì & Kiểm tra mạch Driver kích Gate', 'Chuyên sâu', 'mosfet'],
+        ['Sửa bếp từ báo lỗi E0, E1, E2, E3, E4, E6 (Mạch nhận nồi, cảm biến nhiệt, áp lưới)', 'Thực chiến', 'divider'],
+        ['Sửa mạch Nồi cơm điện tử & Nồi chiên không dầu (Lỗi cảm biến đáy/nắp, mất nguồn)', 'Nền tảng', 'divider'],
+        ['Sửa board Máy giặt cửa trên & cửa ngang (Khóa cửa, Van cấp, Triac xả, Phao áp lực)', 'Thực chiến', 'opto'],
+        ['Sửa board Điều hòa Inverter (Giao tiếp xung nối tiếp dàn nóng – dàn lạnh)', 'Chuyên sâu', 'rs485'],
+        ['Kiểm tra & Thay thế IC công suất IPM (Intelligent Power Module) trong máy nén Inverter', 'Chuyên sâu', 'mosfet'],
+        ['Sửa mạch Tủ lạnh Inverter (Mạch xả đá, Quạt DC 3 dây hồi tiếp FG, Block)', 'Thực chiến', 'mcu'],
+        ['Sửa Lò vi sóng (Biến áp cao áp, Tụ cao áp, Diode, Súng Magnetron & Công tắc cửa)', 'Thực chiến', 'ac'],
+        ['Sửa Nguồn tổ ong công nghiệp 12V/24V (Mạch UC3842/3843 & TL494 nửa cầu)', 'Chuyên sâu', 'buck'],
+        ['Sửa Bộ lưu điện UPS & Kích điện Sin chuẩn (Mạch sạc, Cầu H MOSFET & Biến áp)', 'Chuyên sâu', 'mosfet'],
+        ['Sửa Máy hàn điện tử Inverter (Mạch nguồn cấp trước, Bo lái xung & Khối IGBT/MOSFET)', 'Chuyên sâu', 'mosfet'],
+        ['Sửa Biến tần công nghiệp (Mạch chỉnh lưu, Nạp mềm Soft-charge, Cảm biến dòng Hall)', 'Chuyên sâu', 'ac'],
+        ['Sửa PLC công nghiệp (Ngõ vào số 24V cách ly, Ngõ ra Relay/Transistor, Nguồn 24V)', 'Thực chiến', 'opto'],
+        ['Kỹ thuật dò mạch không có sơ đồ (Reverse Engineering) trên board 2 lớp phủ keo', 'Thực chiến', 'vom'],
+        ['Xử lý bong tróc đường mạch đồng, đứt Via ngầm & Đổ keo chống ẩm Conformal Coating', 'Thực chiến', 'pcb'],
+        ['Kỹ thuật cấy bo nguồn đa năng (5L0380R / Module 3 dây) độ chế chuẩn kỹ thuật', 'Thực chiến', 'ac'],
+        ['Chẩn đoán lỗi vi điều khiển trên board gia dụng (Thạch anh, Reset, Chập chân I/O)', 'Chuyên sâu', 'mcu'],
+        ['Sửa màn hình LED 7 đoạn, LCD phím bấm liệt & Mạch cảm ứng điện dung TTP223', 'Nền tảng', 'mcu'],
+        ['Kiểm tra biến áp xung bị chập vòng bằng phương pháp đo xung Ringing Test', 'Chuyên sâu', 'inductor'],
+        ['Định giá sửa chữa, tư vấn khách hàng & Quy trình bảo hành không tái phát', 'Nền tảng', 'vom'],
+        ['Tổng kết Chặng 4: Thực hành chẩn đoán tổng hợp 5 ca sửa board khó thực tế', 'Chuyên sâu', 'ac']
+      ]
+    };
+
+    function getSchematicSvg(type) {
+      const svgs = {
+        ohm: `<svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+          <rect x="8" y="8" width="404" height="114" rx="12" fill="#0f172a"/>
+          <path d="M60 95 V35 H140" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+          <circle cx="60" cy="65" r="18" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="60" y="69" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">Vcc</text>
+          <rect x="140" y="25" width="70" height="20" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+          <text x="175" y="39" text-anchor="middle" fill="#ecfdf5" font-size="10" font-family="monospace">R_limit</text>
+          <path d="M210 35 H290 V52" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+          <polygon points="278,52 302,52 290,74" fill="#f59e0b"/>
+          <line x1="278" y1="74" x2="302" y2="74" stroke="#f59e0b" stroke-width="2.5"/>
+          <path d="M290 74 V95 H60" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+          <text x="335" y="66" fill="#fbbf24" font-size="10" font-family="monospace">LED (Vf)</text>
+          <text x="210" y="112" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">I = (Vcc - Vf) / R_limit</text>
+        </svg>`,
+        mosfet: `<svg viewBox="0 0 420 140" class="w-full max-w-md mx-auto">
+          <rect x="8" y="8" width="404" height="124" rx="12" fill="#0f172a"/>
+          <text x="35" y="74" fill="#38bdf8" font-size="11" font-family="monospace">MCU_PWM</text>
+          <rect x="105" y="62" width="44" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="127" y="56" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">Rg 22Ω</text>
+          <line x1="149" y1="69" x2="215" y2="69" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="172" y="82" width="14" height="30" rx="2" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="145" y="102" fill="#f59e0b" font-size="9" font-family="monospace">Rgs 10k</text>
+          <line x1="179" y1="69" x2="179" y2="82" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="179" y1="112" x2="179" y2="120" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="215" y1="45" x2="215" y2="95" stroke="#fbbf24" stroke-width="3"/>
+          <line x1="225" y1="45" x2="225" y2="95" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M225 52 H260 V25" stroke="#ef4444" stroke-width="2.5" fill="none"/>
+          <path d="M225 88 H260 V120 H179" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+          <text x="272" y="34" fill="#ef4444" font-size="10" font-family="monospace">+V_LOAD (Drain)</text>
+          <text x="272" y="114" fill="#94a3b8" font-size="10" font-family="monospace">GND (Source)</text>
+        </svg>`,
+        buck: `<svg viewBox="0 0 420 140" class="w-full max-w-md mx-auto">
+          <rect x="8" y="8" width="404" height="124" rx="12" fill="#0f172a"/>
+          <rect x="30" y="35" width="75" height="45" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="67" y="61" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">BUCK IC</text>
+          <text x="22" y="27" fill="#fbbf24" font-size="10" font-family="monospace">VIN 12-24V</text>
+          <path d="M105 55 H155 Q165 38 175 55 Q185 38 195 55 Q205 38 215 55 Q225 38 235 55 H295" stroke="#10b981" stroke-width="2.5" fill="none"/>
+          <text x="195" y="34" text-anchor="middle" fill="#10b981" font-size="10" font-family="monospace">L1 (22µH-47µH)</text>
+          <polygon points="122,95 142,95 132,75" fill="#f59e0b"/>
+          <line x1="132" y1="55" x2="132" y2="112" stroke="#94a3b8" stroke-width="2"/>
+          <text x="150" y="92" fill="#f59e0b" font-size="9" font-family="monospace">SS34</text>
+          <line x1="265" y1="55" x2="265" y2="78" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="252" y1="78" x2="278" y2="78" stroke="#38bdf8" stroke-width="3"/>
+          <line x1="252" y1="86" x2="278" y2="86" stroke="#38bdf8" stroke-width="3"/>
+          <line x1="265" y1="86" x2="265" y2="112" stroke="#94a3b8" stroke-width="2"/>
+          <text x="310" y="59" fill="#ecfdf5" font-size="11" font-weight="bold" font-family="monospace">VOUT 3.3V/5V</text>
+          <line x1="60" y1="112" x2="340" y2="112" stroke="#64748b" stroke-width="2"/>
+        </svg>`,
+        opto: `<svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto">
+          <rect x="8" y="8" width="404" height="119" rx="12" fill="#0f172a"/>
+          <rect x="145" y="25" width="120" height="85" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="205" y="20" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="monospace">RÃNH CÁCH LY (CREEPAGE ≥ 6mm)</text>
+          <polygon points="165,55 185,55 175,75" fill="#10b981"/>
+          <path d="M55 45 H175 V55" stroke="#38bdf8" stroke-width="2" fill="none"/>
+          <path d="M175 75 V95 H55" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <text x="45" y="40" fill="#38bdf8" font-size="9" font-family="monospace">MCU_PIN</text>
+          <line x1="235" y1="48" x2="235" y2="88" stroke="#f59e0b" stroke-width="3"/>
+          <path d="M235 55 L252 42 H355" stroke="#ef4444" stroke-width="2" fill="none"/>
+          <path d="M235 80 L252 95 H355" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <text x="295" y="36" fill="#ef4444" font-size="9" font-family="monospace">SƠ CẤP / TẢI 24V-220V</text>
+        </svg>`,
+        pcb: `<svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto">
+          <rect x="8" y="8" width="404" height="119" rx="12" fill="#064e3b"/>
+          <path d="M35 45 H140 L175 80 H275 L305 50 H385" stroke="#10b981" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M35 95 H115 L145 65 H230" stroke="#34d399" stroke-width="3" stroke-dasharray="6,4" fill="none"/>
+          <circle cx="175" cy="80" r="8" fill="#fbbf24" stroke="#064e3b" stroke-width="2"/>
+          <circle cx="305" cy="50" r="8" fill="#fbbf24" stroke="#064e3b" stroke-width="2"/>
+          <text x="175" y="105" text-anchor="middle" fill="#fde68a" font-size="9" font-family="monospace">GND Stitching Via</text>
+          <text x="210" y="26" text-anchor="middle" fill="#ecfdf5" font-size="10" font-weight="bold">Góc bo 45° • Mặt phẳng GND liền mạch • Giảm vòng lặp EMI</text>
+        </svg>`,
+        ac: `<svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto">
+          <rect x="8" y="8" width="404" height="119" rx="12" fill="#0f172a"/>
+          <text x="24" y="45" fill="#ef4444" font-size="10" font-family="monospace">AC 220V (L)</text>
+          <rect x="95" y="34" width="38" height="14" rx="2" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+          <text x="114" y="28" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="monospace">FUSE</text>
+          <circle cx="165" cy="41" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="165" y="44" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="bold">ĐÈN 60W</text>
+          <rect x="210" y="30" width="55" height="55" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="237" y="61" text-anchor="middle" fill="#10b981" font-size="9" font-weight="bold">CẦU DIODE</text>
+          <path d="M265 42 H350 V52" stroke="#ef4444" stroke-width="2" fill="none"/>
+          <line x1="336" y1="52" x2="364" y2="52" stroke="#38bdf8" stroke-width="3"/>
+          <line x1="336" y1="60" x2="364" y2="60" stroke="#38bdf8" stroke-width="3"/>
+          <path d="M350 60 V75 H265" stroke="#94a3b8" stroke-width="2" fill="none"/>
+          <text x="350" y="95" text-anchor="middle" fill="#fde68a" font-size="9" font-family="monospace">310VDC (400V)</text>
+          <path d="M24 75 H210" stroke="#94a3b8" stroke-width="2"/>
+        </svg>`
+      };
+      return svgs[type] || svgs.pcb;
+    }
+
+    const LESSONS_DB = [];
+    (function build114Lessons() {
+      let idCounter = 1;
+      for (let stage = 1; stage <= 4; stage++) {
+        const list = STAGE_TOPICS[stage];
+        list.forEach(([title, level, diagType], idx) => {
+          const id = idCounter++;
+          LESSONS_DB.push({
+            id,
+            stage,
+            indexInStage: idx + 1,
+            title,
+            level,
+            diagType,
+            summary: `Nắm vững bản chất vật lý, cách chọn thông số linh kiện, đọc dạng sóng thực tế và tránh các lỗi thiết kế/sửa chữa phổ biến liên quan đến "${title}".`,
+            fieldExp: [
+              `Khi làm thực tế với ${title.split(':')[0]}, luôn chừa hệ số an toàn tối thiểu 30–50% cho điện áp và công suất để mạch chạy bền bỉ ở nhiệt độ tủ điện 50°C.`,
+              `Tuyệt đối kiểm tra nguội bằng thang đo Diode/Ohm trước khi cấp nguồn chính; nếu nghi ngờ chạm chập, dùng máy cấp nguồn giới hạn dòng 0.5A hoặc bóng đèn sợi đốt nối tiếp.`
+            ],
+            checklist: [
+              `Đọc hiểu sơ đồ nguyên lý khối ${title.split(':')[0]}`,
+              `Tính toán thông số linh kiện & Kiểm tra chân trên Datasheet`,
+              `Thực hành đo kiểm thực tế hoặc mô phỏng mạch`
+            ],
+            quiz: [
+              {
+                q: `Trong chủ đề "${title.split(':')[0]}", nguyên tắc an toàn kỹ thuật nào quan trọng nhất khi triển khai thực tế?`,
+                options: [
+                  'Chọn linh kiện sát đúng thông số định mức để tiết kiệm tối đa chi phí',
+                  'Dự phòng hệ số an toàn điện áp/dòng điện (Derating ≥ 30%) và kiểm tra nguội trước khi cấp điện',
+                  'Bỏ qua tụ lọc cao tần 100nF nếu nguồn đã có tụ hóa lớn'
+                ],
+                ans: 1,
+                explain: 'Kỹ sư phần cứng luôn áp dụng quy tắc Derating (dùng linh kiện chịu áp/dòng cao hơn mức làm việc ít nhất 30–50%) và đo nguội chống chập trước khi đóng điện.'
+              },
+              {
+                q: `Khi kiểm tra lỗi liên quan đến "${title.split(':')[0]}", bước chẩn đoán khoa học đầu tiên là gì?`,
+                options: [
+                  'Thay thế ngẫu nhiên toàn bộ IC trên board ngay lập tức',
+                  'Quan sát cháy nổ vật lý, đo nguội kiểm tra chập nguồn và kiểm tra mức áp chuẩn tại các điểm Testpoint',
+                  'Tăng điện áp nguồn cấp lên gấp đôi để kích mạch chạy'
+                ],
+                ans: 1,
+                explain: 'Quy trình chuẩn luôn đi từ quan sát ngoại quan → đo nguội kiểm tra chạm chập → đo điện áp nguồn nuôi từng khối từ tổng quát đến chi tiết.'
+              }
+            ]
+          });
+        });
+      }
+    })();
+
+    function setStageFilter(stage) {
+      currentStageFilter = stage;
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        const s = Number(btn.dataset.stage);
+        if (s === stage) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600', 'shadow-sm');
+          btn.classList.remove('bg-slate-50', 'dark:bg-slate-800/60', 'border-slate-200', 'dark:border-slate-700');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600', 'shadow-sm');
+          btn.classList.add('bg-slate-50', 'dark:bg-slate-800/60', 'border-slate-200', 'dark:border-slate-700');
+        }
+      });
+      renderLessonList();
+    }
+
+    function renderLessonList() {
+      const q = document.getElementById('lesson-search-input').value.trim().toLowerCase();
+      const lvl = document.getElementById('lesson-level-filter').value;
+      const st = document.getElementById('lesson-status-filter').value;
+
+      const filtered = LESSONS_DB.filter(l => {
+        if (currentStageFilter !== 0 && l.stage !== currentStageFilter) return false;
+        if (lvl !== 'all' && l.level !== lvl) return false;
+        const done = appState.completedLessons.includes(l.id);
+        if (st === 'completed' && !done) return false;
+        if (st === 'uncompleted' && done) return false;
+        if (q && !(`${l.id} ${l.title} ${l.summary}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('filtered-lesson-count').textContent = `${filtered.length} bài`;
+      const container = document.getElementById('lesson-list-container');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Không tìm thấy bài học phù hợp bộ lọc.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(l => {
+        const isDone = appState.completedLessons.includes(l.id);
+        const isActive = l.id === activeLessonId;
+        const badgeColor = l.level === 'Nền tảng'
+          ? 'bg-blue-500/15 text-blue-600 dark:text-blue-300'
+          : l.level === 'Thực chiến'
+            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+            : 'bg-purple-500/15 text-purple-600 dark:text-purple-300';
+
+        return `
+          <button onclick="selectLesson(${l.id})" class="w-full text-left p-3.5 transition flex items-start gap-2.5 ${isActive ? 'bg-emerald-500/10 dark:bg-emerald-500/15 border-l-4 border-emerald-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+            <span class="mt-0.5 text-sm shrink-0">${isDone ? '✅' : '📘'}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="font-mono text-[11px] font-bold text-slate-400">#${String(l.id).padStart(3, '0')}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeColor}">${l.level}</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-semibold leading-snug ${isActive ? 'text-emerald-700 dark:text-emerald-300 font-bold' : ''}">
+                ${l.title}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLesson(id) {
+      activeLessonId = id;
+      renderLessonList();
+      renderActiveLesson();
+    }
+
+    function jumpToNextUnfinished() {
+      const next = LESSONS_DB.find(l => !appState.completedLessons.includes(l.id)) || LESSONS_DB[0];
+      setStageFilter(next.stage);
+      selectLesson(next.id);
+    }
+
+    function renderActiveLesson() {
+      const lesson = LESSONS_DB.find(l => l.id === activeLessonId) || LESSONS_DB[0];
+      const isDone = appState.completedLessons.includes(lesson.id);
+      const savedNote = appState.lessonNotes[lesson.id] || '';
+      const checks = appState.lessonChecks[lesson.id] || [];
+      const stageNames = {
+        1: 'Chặng 1: Linh kiện & Đo lường',
+        2: 'Chặng 2: Vẽ PCB & Sản xuất',
+        3: 'Chặng 3: Lập trình & IoT',
+        4: 'Chặng 4: Sửa Board Gia dụng & Công nghiệp'
+      };
+
+      const container = document.getElementById('lesson-detail-container');
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-slate-600 dark:text-slate-300">${stageNames[lesson.stage]}</span>
+              <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">Bài ${lesson.id} / 114</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold leading-snug">${lesson.title}</h3>
+          </div>
+          <button onclick="toggleLessonComplete(${lesson.id})" class="px-4 py-2.5 rounded-xl text-xs font-extrabold shrink-0 transition shadow-sm ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-900 dark:bg-brand-600 text-white hover:opacity-90'}">
+            ${isDone ? '✅ Đã hoàn thành bài' : '☑️ Đánh dấu hoàn thành'}
+          </button>
+        </div>
+
+        <!-- Schematic SVG Diagram -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">📐 Sơ đồ nguyên lý & Cấu trúc khối minh họa</div>
+          ${getSchematicSvg(lesson.diagType)}
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">${lesson.summary}</p>
+        </div>
+
+        <!-- Field Engineering Experience -->
+        <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-4 space-y-2">
+          <h4 class="text-xs sm:text-sm font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+            <span>🔥 Kinh nghiệm xương máu đi làm tại xưởng</span>
+          </h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 list-disc pl-5">
+            ${lesson.fieldExp.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Practice Checklist -->
+        <div class="space-y-2">
+          <h4 class="text-xs sm:text-sm font-extrabold">🛠️ Checklist thực hành tại bàn kỹ thuật</h4>
+          <div class="space-y-1.5">
+            ${lesson.checklist.map((item, i) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" ${checks[i] ? 'checked' : ''} onchange="toggleLessonCheck(${lesson.id}, ${i}, this.checked)" class="w-4 h-4 rounded accent-emerald-600" />
+                <span class="${checks[i] ? 'line-through text-slate-400' : ''}">${item}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Auto-Saving Personal Engineering Notes -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs sm:text-sm font-extrabold">📝 Ghi chú thực hành cá nhân (Tự động lưu & đồng bộ Cloud)</label>
+            <span id="note-save-badge" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Đã lưu</span>
+          </div>
+          <textarea rows="3" oninput="updateLessonNote(${lesson.id}, this.value)" placeholder="Ghi lại thông số đo thực tế, mã linh kiện tương đương hoặc kinh nghiệm riêng của bạn cho bài này..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">${savedNote}</textarea>
+        </div>
+
+        <!-- 2 End-of-Lesson Quiz Questions -->
+        <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <h4 class="text-xs sm:text-sm font-extrabold">🎯 Trắc nghiệm kiểm tra hiểu sâu cuối bài (2 câu)</h4>
+          ${lesson.quiz.map((qItem, qIdx) => `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="text-xs sm:text-sm font-bold">Câu ${qIdx + 1}: ${qItem.q}</div>
+              <div class="space-y-1.5">
+                ${qItem.options.map((opt, oIdx) => `
+                  <button onclick="answerLessonQuiz(${lesson.id}, ${qIdx}, ${oIdx})" class="w-full text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-500 bg-white dark:bg-slate-900 text-xs transition">
+                    <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div id="lesson-quiz-fb-${lesson.id}-${qIdx}" class="hidden p-2.5 rounded-lg text-xs"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Prev / Next Lesson Navigation -->
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="selectLesson(${Math.max(1, lesson.id - 1)})" ${lesson.id === 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">
+            ← Bài trước
+          </button>
+          <button onclick="selectLesson(${Math.min(114, lesson.id + 1)})" ${lesson.id === 114 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold disabled:opacity-40">
+            Bài tiếp theo →
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleLessonComplete(id) {
+      const idx = appState.completedLessons.indexOf(id);
+      if (idx >= 0) {
+        appState.completedLessons.splice(idx, 1);
+      } else {
+        appState.completedLessons.push(id);
+        showToast(`Chúc mừng! Đã hoàn thành Bài #${id}`, 'success');
+      }
+      saveState(true);
+      updateLearnProgressUI();
+      renderLessonList();
+      renderActiveLesson();
+    }
+
+    function toggleLessonCheck(id, idx, checked) {
+      if (!appState.lessonChecks[id]) appState.lessonChecks[id] = [];
+      appState.lessonChecks[id][idx] = checked;
+      saveState(true);
+      renderActiveLesson();
+    }
+
+    let noteTimer = null;
+    function updateLessonNote(id, text) {
+      appState.lessonNotes[id] = text;
+      const badge = document.getElementById('note-save-badge');
+      if (badge) badge.textContent = 'Đang lưu...';
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        saveState(true);
+        if (badge) badge.textContent = 'Đã lưu ✓';
+      }, 450);
+    }
+
+    function answerLessonQuiz(lessonId, qIdx, chosenIdx) {
+      const lesson = LESSONS_DB.find(l => l.id === lessonId);
+      const qItem = lesson.quiz[qIdx];
+      const fb = document.getElementById(`lesson-quiz-fb-${lessonId}-${qIdx}`);
+      fb.classList.remove('hidden');
+      if (chosenIdx === qItem.ans) {
+        fb.className = 'p-2.5 rounded-lg text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200';
+        fb.innerHTML = `<strong>✅ Chính xác!</strong> ${qItem.explain}`;
+      } else {
+        fb.className = 'p-2.5 rounded-lg text-xs bg-rose-500/15 border border-rose-500/30 text-rose-800 dark:text-rose-200';
+        fb.innerHTML = `<strong>❌ Chưa đúng (Đáp án ${String.fromCharCode(65 + qItem.ans)}):</strong> ${qItem.explain}`;
+      }
+    }
+
+    function updateLearnProgressUI() {
+      const count = appState.completedLessons.length;
+      const pct = Math.round((count / 114) * 100);
+      document.getElementById('learn-progress-label').textContent = `${count} / 114 (${pct}%)`;
+      document.getElementById('learn-progress-bar').style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       5. WORKBENCH: 10 ENGINEERING CALCULATORS
+    ========================================================================= */
+    function switchWorkbenchTab(tab) {
+      const calcs = document.getElementById('wb-view-calcs');
+      const prod = document.getElementById('wb-view-prod');
+      const btnC = document.getElementById('wb-tab-calcs');
+      const btnP = document.getElementById('wb-tab-prod');
+      if (tab === 'calcs') {
+        calcs.classList.remove('hidden');
+        prod.classList.add('hidden');
+        btnC.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 shadow-sm text-emerald-600 dark:text-emerald-400';
+        btnP.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-500';
+      } else {
+        calcs.classList.add('hidden');
+        prod.classList.remove('hidden');
+        btnP.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 shadow-sm text-emerald-600 dark:text-emerald-400';
+        btnC.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-500';
+      }
+    }
+
+    // Calc 1: Ohm & LED
+    function calcOhmLed() {
+      const vcc = parseFloat(document.getElementById('c1-vcc').value) || 0;
+      const [vfStr, hex] = document.getElementById('c1-vf').value.split('|');
+      const vf = parseFloat(vfStr);
+      const ifMa = parseFloat(document.getElementById('c1-if').value) || 1;
+      const resEl = document.getElementById('c1-result');
+      const bulb = document.getElementById('c1-led-bulb');
+      const state = document.getElementById('c1-led-state');
+
+      if (vcc <= vf) {
+        resEl.innerHTML = `<div class="text-rose-500 font-bold">Vcc (${vcc}V) ≤ Vf (${vf}V) — LED không sáng!</div>`;
+        bulb.style.backgroundColor = 'transparent';
+        bulb.style.boxShadow = 'none';
+        state.textContent = 'Tắt';
+        return;
+      }
+      const rExact = ((vcc - vf) / (ifMa / 1000));
+      const pMw = ((vcc - vf) * ifMa);
+      resEl.innerHTML = `
+        <div>Điện trở hạn dòng: <strong class="text-emerald-600 dark:text-emerald-400">${rExact.toFixed(1)} Ω</strong></div>
+        <div>Công suất tỏa nhiệt: <strong>${pMw.toFixed(0)} mW</strong> (${pMw > 125 ? 'Dùng trở 1/2W' : 'Trở 1/4W hoặc 0603 OK'})</div>
+      `;
+      bulb.style.backgroundColor = `#${hex}`;
+      const glow = Math.min(28, Math.max(6, ifMa * 1.1));
+      bulb.style.boxShadow = `0 0 ${glow}px #${hex}`;
+      bulb.style.color = hex === 'f8fafc' ? '#0f172a' : '#ffffff';
+      state.textContent = ifMa > 25 ? 'Quá dòng!' : 'Sáng chuẩn';
+    }
+
+    // Calc 2: Resistor Color Decoder
+    const RES_COLORS = [
+      { name: 'Đen (0)', digit: 0, mult: 1, tol: null, hex: '#1e293b' },
+      { name: 'Nâu (1)', digit: 1, mult: 10, tol: '±1%', hex: '#78350f' },
+      { name: 'Đỏ (2)', digit: 2, mult: 100, tol: '±2%', hex: '#dc2626' },
+      { name: 'Cam (3)', digit: 3, mult: 1000, tol: null, hex: '#ea580c' },
+      { name: 'Vàng (4)', digit: 4, mult: 10000, tol: null, hex: '#eab308' },
+      { name: 'Xanh lá (5)', digit: 5, mult: 100000, tol: '±0.5%', hex: '#16a34a' },
+      { name: 'Xanh dương (6)', digit: 6, mult: 1000000, tol: '±0.25%', hex: '#2563eb' },
+      { name: 'Tím (7)', digit: 7, mult: 10000000, tol: '±0.1%', hex: '#7c3aed' },
+      { name: 'Xám (8)', digit: 8, mult: 1, tol: null, hex: '#64748b' },
+      { name: 'Trắng (9)', digit: 9, mult: 1, tol: null, hex: '#f8fafc' },
+      { name: 'Nhũ vàng (×0.1)', digit: null, mult: 0.1, tol: '±5%', hex: '#d97706' },
+      { name: 'Nhũ bạc (×0.01)', digit: null, mult: 0.01, tol: '±10%', hex: '#cbd5e1' }
+    ];
+
+    function renderResistorBandsUI() {
+      const bands = Number(document.getElementById('c2-bands').value);
+      const wrap = document.getElementById('c2-selectors');
+      wrap.className = `grid grid-cols-${bands} gap-1.5 text-xs`;
+      const defaults = bands === 4 ? [1, 0, 3, 10] : [1, 0, 0, 2, 1];
+      let html = '';
+      for (let i = 0; i < bands; i++) {
+        const isDigit = (bands === 4 && i < 2) || (bands === 5 && i < 3);
+        const isMult = (bands === 4 && i === 2) || (bands === 5 && i === 3);
+        html += `<select id="c2-b-${i}" onchange="decodeResistorColor()" class="px-1.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">`;
+        RES_COLORS.forEach((c, idx) => {
+          if (isDigit && c.digit === null) return;
+          if (!isDigit && !isMult && !c.tol) return;
+          html += `<option value="${idx}" ${idx === defaults[i] ? 'selected' : ''}>${c.name}</option>`;
+        });
+        html += `</select>`;
+      }
+      wrap.innerHTML = html;
+      decodeResistorColor();
+    }
+
+    function formatOhm(val) {
+      if (val >= 1e6) return (val / 1e6).toFixed(2).replace(/\.00$/, '') + ' MΩ';
+      if (val >= 1e3) return (val / 1e3).toFixed(2).replace(/\.00$/, '') + ' kΩ';
+      return val.toFixed(2).replace(/\.00$/, '') + ' Ω';
+    }
+
+    function decodeResistorColor() {
+      const bands = Number(document.getElementById('c2-bands').value);
+      const idxs = [];
+      for (let i = 0; i < bands; i++) idxs.push(Number(document.getElementById(`c2-b-${i}`).value));
+      let base = 0;
+      let mult = 1;
+      let tol = '±5%';
+      if (bands === 4) {
+        base = RES_COLORS[idxs[0]].digit * 10 + RES_COLORS[idxs[1]].digit;
+        mult = RES_COLORS[idxs[2]].mult;
+        tol = RES_COLORS[idxs[3]].tol || '±5%';
+      } else {
+        base = RES_COLORS[idxs[0]].digit * 100 + RES_COLORS[idxs[1]].digit * 10 + RES_COLORS[idxs[2]].digit;
+        mult = RES_COLORS[idxs[3]].mult;
+        tol = RES_COLORS[idxs[4]].tol || '±1%';
+      }
+      const ohms = base * mult;
+      document.getElementById('c2-result').textContent = `${formatOhm(ohms)} ${tol}`;
+
+      const svg = document.getElementById('c2-svg');
+      const bandX = bands === 4 ? [82, 106, 130, 174] : [78, 98, 118, 138, 178];
+      const rects = idxs.map((cIdx, i) => `<rect x="${bandX[i]}" y="10" width="10" height="28" fill="${RES_COLORS[cIdx].hex}" />`).join('');
+      svg.innerHTML = `
+        <line x1="10" y1="24" x2="250" y2="24" stroke="#94a3b8" stroke-width="4"/>
+        <rect x="60" y="10" width="140" height="28" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        ${rects}
+      `;
+    }
+
+    // Calc 3: ADC Divider
+    function calcDivider() {
+      const vin = parseFloat(document.getElementById('c3-vin').value) || 0;
+      const r1 = parseFloat(document.getElementById('c3-r1').value) || 1;
+      const r2 = parseFloat(document.getElementById('c3-r2').value) || 1;
+      const vref = parseFloat(document.getElementById('c3-vref').value) || 3.3;
+      const vout = vin * (r2 / (r1 + r2));
+      const adc12 = Math.min(4095, Math.round((vout / vref) * 4095));
+      const safe = vout <= vref;
+      document.getElementById('c3-result').innerHTML = `
+        <div>Điện áp vào chân ADC: <strong class="${safe ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${vout.toFixed(3)} V</strong> ${safe ? '(An toàn)' : '⚠️ QUÁ ÁP VREF!'}</div>
+        <div>Giá trị đọc ADC 12-bit: <strong>${adc12} / 4095</strong> • Dòng rò cầu: <strong>${((vin / (r1 + r2)) * 1000).toFixed(1)} µA</strong></div>
+      `;
+    }
+
+    // Calc 4: E24 Resistor Pair Finder
+    function calcE24Match() {
+      const target = parseFloat(document.getElementById('c4-target').value) || 1000;
+      const e24Base = [1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
+      const pool = [];
+      for (let dec = 1; dec <= 1e5; dec *= 10) e24Base.forEach(b => pool.push(Math.round(b * dec * 10) / 10));
+
+      let bestSeries = { err: Infinity };
+      let bestParallel = { err: Infinity };
+
+      for (let i = 0; i < pool.length; i++) {
+        for (let j = i; j < pool.length; j++) {
+          const s = pool[i] + pool[j];
+          const errS = Math.abs(s - target);
+          if (errS < bestSeries.err) bestSeries = { r1: pool[i], r2: pool[j], val: s, err: errS };
+
+          const p = (pool[i] * pool[j]) / (pool[i] + pool[j]);
+          const errP = Math.abs(p - target);
+          if (errP < bestParallel.err) bestParallel = { r1: pool[i], r2: pool[j], val: p, err: errP };
+        }
+      }
+      document.getElementById('c4-result').innerHTML = `
+        <div>🔗 Nối tiếp: <strong>${formatOhm(bestSeries.r1)} + ${formatOhm(bestSeries.r2)} = ${formatOhm(bestSeries.val)}</strong> (Sai số ${((bestSeries.err / target) * 100).toFixed(2)}%)</div>
+        <div>🔀 Song song: <strong>${formatOhm(bestParallel.r1)} || ${formatOhm(bestParallel.r2)} = ${formatOhm(bestParallel.val)}</strong> (Sai số ${((bestParallel.err / target) * 100).toFixed(2)}%)</div>
+      `;
+    }
+
+    // Calc 5: PCB Trace Width IPC-2221
+    function calcPcbTrace() {
+      const I = parseFloat(document.getElementById('c5-current').value) || 1;
+      const oz = parseFloat(document.getElementById('c5-oz').value) || 1;
+      const dT = parseFloat(document.getElementById('c5-temp').value) || 10;
+      const isExt = document.getElementById('c5-layer').value === 'ext';
+      const k = isExt ? 0.048 : 0.024;
+      const areaMils2 = Math.pow(I / (k * Math.pow(dT, 0.44)), 1 / 0.725);
+      const widthMils = areaMils2 / (oz * 1.378);
+      const widthMm = widthMils * 0.0254;
+      document.getElementById('c5-result').innerHTML = `
+        <div>Độ rộng mạch tối thiểu: <strong class="text-emerald-600 dark:text-emerald-400">${widthMm.toFixed(2)} mm</strong> (${widthMils.toFixed(1)} mil)</div>
+        <div>Khuyến nghị thực tế xưởng (+25% dự phòng): <strong>${(widthMm * 1.25).toFixed(2)} mm</strong></div>
+      `;
+    }
+
+    // Calc 6: Creepage & Clearance
+    function calcCreepage() {
+      const v = parseFloat(document.getElementById('c6-volt').value) || 230;
+      const reinforced = document.getElementById('c6-grade').value === 'reinforced';
+      const baseClearance = Math.max(1.5, (v / 150) * 1.2);
+      const baseCreepage = Math.max(2.5, (v / 100) * 1.6);
+      const mult = reinforced ? 2 : 1;
+      document.getElementById('c6-result').innerHTML = `
+        <div>Clearance (Khoảng cách không khí): <strong>${(baseClearance * mult).toFixed(1)} mm</strong></div>
+        <div>Creepage (Khoảng cách bề mặt FR4): <strong class="text-rose-600 dark:text-rose-400">${(baseCreepage * mult).toFixed(1)} mm</strong> ${reinforced ? '(Nên khoét rãnh Slot 1.5mm)' : ''}</div>
+      `;
+    }
+
+    // Calc 7: Opto PC817 & RC Snubber
+    function calcOptoSnubber() {
+      const vcc = parseFloat(document.getElementById('c7-vcc').value) || 3.3;
+      const ifMa = parseFloat(document.getElementById('c7-if').value) || 8;
+      const load = document.getElementById('c7-load').value;
+      const rOpto = Math.max(100, (vcc - 1.2) / (ifMa / 1000));
+      const snubberText = load === 'motor'
+        ? 'R = 100Ω (2W chống cháy) nối tiếp C = 100nF / 275VAC X2'
+        : 'R = 47Ω (1W) nối tiếp C = 47nF / 275VAC X2';
+      document.getElementById('c7-result').innerHTML = `
+        <div>Trở hạn dòng LED PC817: <strong class="text-emerald-600 dark:text-emerald-400">${Math.round(rOpto)} Ω</strong> (Vf ≈ 1.2V)</div>
+        <div>Mạch dập xung Snubber: <strong>${snubberText}</strong></div>
+      `;
+    }
+
+    // Calc 8: IoT Battery Life
+    function calcBatteryLife() {
+      const cap = parseFloat(document.getElementById('c8-cap').value) || 2000;
+      const sleepUa = parseFloat(document.getElementById('c8-sleep').value) || 20;
+      const activeMa = parseFloat(document.getElementById('c8-active').value) || 120;
+      const intervalMin = parseFloat(document.getElementById('c8-interval').value) || 15;
+      const cycleSec = intervalMin * 60;
+      const activeSec = 2.5;
+      const avgMa = ((activeMa * activeSec) + ((sleepUa / 1000) * Math.max(1, cycleSec - activeSec))) / cycleSec;
+      const hours = (cap * 0.85) / avgMa;
+      const days = hours / 24;
+      document.getElementById('c8-result').innerHTML = `
+        <div>Dòng tiêu thụ trung bình: <strong>${avgMa.toFixed(3)} mA</strong></div>
+        <div>Tuổi thọ pin ước tính (hiệu suất 85%): <strong class="text-emerald-600 dark:text-emerald-400">${Math.round(days)} ngày (~${(days / 30).toFixed(1)} tháng)</strong></div>
+      `;
+    }
+
+    // Calc 9: Series Lamp & CBB22 Dropper
+    function calcLampCbb() {
+      const boardW = parseFloat(document.getElementById('c9-boardw').value) || 25;
+      const cbbUf = parseFloat(document.getElementById('c9-cbb').value) || 1.0;
+      const freq = parseFloat(document.getElementById('c9-freq').value) || 50;
+      const recLamp = Math.max(40, Math.round(boardW * 2.5));
+      const xc = 1 / (2 * Math.PI * freq * (cbbUf * 1e-6));
+      const outMa = (220 / xc) * 1000;
+      document.getElementById('c9-result').innerHTML = `
+        <div>Bóng đèn sợi đốt thử tải nối tiếp: <strong class="text-amber-600 dark:text-amber-400">${recLamp}W – ${recLamp + 20}W / 220V</strong></div>
+        <div>Dòng mạch hạ áp tụ CBB22 ${cbbUf}µF: <strong>~${outMa.toFixed(1)} mA DC</strong> (Dùng tụ 400V/630V + trở xả 470kΩ)</div>
+      `;
+    }
+
+    // Calc 10: MQTT Simulator
+    function simulateMqtt(notify = false) {
+      const topic = document.getElementById('c10-topic').value.trim() || 'xuongmach/device/data';
+      const qos = Number(document.getElementById('c10-qos').value);
+      const packet = {
+        topic,
+        qos,
+        ts: Math.floor(Date.now() / 1000),
+        v_bus: +(23.8 + Math.random() * 0.4).toFixed(2),
+        temp_c: +(34.2 + Math.random() * 2.5).toFixed(1),
+        relay: [1, 0, 1, 0]
+      };
+      document.getElementById('c10-payload').textContent = JSON.stringify(packet, null, 2);
+      if (notify) showToast(`Đã mô phỏng PUBLISH lên ${topic} (QoS ${qos})`, 'success');
+    }
+
+    /* =========================================================================
+       6. PRODUCTION TOOLS: BOM & BRING-UP WITH EDIT/DELETE & CSV (UPGRADE 3)
+    ========================================================================= */
+    function renderBomTable() {
+      const tier = Number(document.getElementById('bom-qty-tier').value);
+      const discount = tier === 1 ? 1 : tier === 10 ? 0.92 : tier === 100 ? 0.80 : 0.66;
+      const tbody = document.getElementById('bom-table-body');
+      const tfoot = document.getElementById('bom-table-foot');
+
+      let totalPerBoard = 0;
+      tbody.innerHTML = appState.bomItems.map(item => {
+        const unitPrice = Math.round(item.price * discount);
+        const lineTotal = unitPrice * item.qty;
+        totalPerBoard += lineTotal;
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="p-2.5 font-mono font-bold text-brand-600 dark:text-brand-400">${item.ref}</td>
+            <td class="p-2.5 font-semibold">${item.value}</td>
+            <td class="p-2.5 font-mono">${item.pkg}</td>
+            <td class="p-2.5 font-mono text-slate-500">${item.alt || '—'}</td>
+            <td class="p-2.5 text-right font-mono">${item.qty}</td>
+            <td class="p-2.5 text-right font-mono">${unitPrice.toLocaleString('vi-VN')}</td>
+            <td class="p-2.5 text-right font-mono font-bold">${lineTotal.toLocaleString('vi-VN')}</td>
+            <td class="p-2.5 text-center whitespace-nowrap">
+              <button onclick="editBomItem('${item.id}')" class="px-2 py-1 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold mr-1" title="Sửa dòng">Sửa</button>
+              <button onclick="deleteBomItem('${item.id}')" class="px-2 py-1 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold" title="Xóa dòng">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const batchTotal = totalPerBoard * tier;
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="6" class="p-2.5 text-right">Tổng chi phí 1 Board (Lô ${tier} board):</td>
+          <td class="p-2.5 text-right font-mono text-emerald-700 dark:text-emerald-300">${totalPerBoard.toLocaleString('vi-VN')} đ</td>
+          <td class="p-2.5 text-center text-[11px] text-slate-500">Lô: ${batchTotal.toLocaleString('vi-VN')} đ</td>
+        </tr>
+      `;
+    }
+
+    function saveBomItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('bom-edit-id').value;
+      const itemData = {
+        id: editId || 'bom_' + Date.now(),
+        ref: document.getElementById('bom-ref').value.trim(),
+        value: document.getElementById('bom-value').value.trim(),
+        pkg: document.getElementById('bom-pkg').value.trim(),
+        alt: document.getElementById('bom-alt').value.trim(),
+        qty: Math.max(1, Number(document.getElementById('bom-qty').value)),
+        price: Math.max(0, Number(document.getElementById('bom-price').value))
+      };
+      if (editId) {
+        const idx = appState.bomItems.findIndex(x => x.id === editId);
+        if (idx >= 0) appState.bomItems[idx] = itemData;
+        showToast('Đã cập nhật linh kiện trong BOM', 'success');
+      } else {
+        appState.bomItems.push(itemData);
+        showToast('Đã thêm linh kiện mới vào BOM', 'success');
+      }
+      resetBomForm();
+      saveState(true);
+      renderBomTable();
+    }
+
+    function editBomItem(id) {
+      const item = appState.bomItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('bom-edit-id').value = item.id;
+      document.getElementById('bom-ref').value = item.ref;
+      document.getElementById('bom-value').value = item.value;
+      document.getElementById('bom-pkg').value = item.pkg;
+      document.getElementById('bom-alt').value = item.alt || '';
+      document.getElementById('bom-qty').value = item.qty;
+      document.getElementById('bom-price').value = item.price;
+      document.getElementById('bom-submit-btn').textContent = 'Lưu sửa';
+      document.getElementById('bom-cancel-btn').classList.remove('hidden');
+    }
+
+    function deleteBomItem(id) {
+      appState.bomItems = appState.bomItems.filter(x => x.id !== id);
+      saveState(true);
+      renderBomTable();
+      showToast('Đã xóa dòng linh kiện khỏi BOM', 'info');
+    }
+
+    function resetBomForm() {
+      document.getElementById('bom-edit-id').value = '';
+      document.getElementById('bom-ref').value = '';
+      document.getElementById('bom-value').value = '';
+      document.getElementById('bom-pkg').value = '';
+      document.getElementById('bom-alt').value = '';
+      document.getElementById('bom-qty').value = '1';
+      document.getElementById('bom-price').value = '1500';
+      document.getElementById('bom-submit-btn').textContent = '+ Thêm';
+      document.getElementById('bom-cancel-btn').classList.add('hidden');
+    }
+
+    function exportBomCsv() {
+      const tier = Number(document.getElementById('bom-qty-tier').value);
+      const discount = tier === 1 ? 1 : tier === 10 ? 0.92 : tier === 100 ? 0.80 : 0.66;
+      const headers = ['Ky hieu (Ref)', 'Ten linh kien / Gia tri', 'Footprint', 'Ma thay the (Alt MPN)', 'So luong / Board', 'Don gia theo lo (VND)', 'Thanh tien / Board (VND)'];
+      const rows = appState.bomItems.map(i => {
+        const up = Math.round(i.price * discount);
+        return [i.ref, i.value, i.pkg, i.alt || '', i.qty, up, up * i.qty];
+      });
+      downloadCsvFile(`BOM_DuToan_Lo${tier}.csv`, headers, rows);
+    }
+
+    // Bring-up Log CRUD + CSV
+    function renderBringupTable() {
+      const tbody = document.getElementById('bu-table-body');
+      tbody.innerHTML = appState.bringupLogs.map(log => {
+        const badge = log.status === 'PASS'
+          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+          : log.status === 'WARN'
+            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+            : 'bg-rose-500/15 text-rose-600 dark:text-rose-300';
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="p-2.5 font-mono text-[11px] text-slate-500">${log.time}</td>
+            <td class="p-2.5 font-bold">${log.board}</td>
+            <td class="p-2.5 font-mono text-brand-600 dark:text-brand-400">${log.rail}</td>
+            <td class="p-2.5 font-mono">${log.measured}</td>
+            <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${log.status}</span></td>
+            <td class="p-2.5 text-slate-600 dark:text-slate-300">${log.note || '—'}</td>
+            <td class="p-2.5 text-center whitespace-nowrap">
+              <button onclick="editBringupItem('${log.id}')" class="px-2 py-1 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold mr-1">Sửa</button>
+              <button onclick="deleteBringupItem('${log.id}')" class="px-2 py-1 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function saveBringupItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('bu-edit-id').value;
+      const nowStr = new Date().toLocaleString('vi-VN', { hour12: false }).slice(0, 16);
+      const existing = appState.bringupLogs.find(x => x.id === editId);
+      const item = {
+        id: editId || 'bu_' + Date.now(),
+        time: existing ? existing.time : nowStr,
+        board: document.getElementById('bu-board').value.trim(),
+        rail: document.getElementById('bu-rail').value.trim(),
+        measured: document.getElementById('bu-measured').value.trim(),
+        status: document.getElementById('bu-status').value,
+        note: document.getElementById('bu-note').value.trim()
+      };
+      if (editId) {
+        const idx = appState.bringupLogs.findIndex(x => x.id === editId);
+        if (idx >= 0) appState.bringupLogs[idx] = item;
+        showToast('Đã cập nhật biên bản đo kiểm', 'success');
+      } else {
+        appState.bringupLogs.unshift(item);
+        showToast('Đã lưu điểm kiểm thử Bring-up mới', 'success');
+      }
+      resetBringupForm();
+      saveState(true);
+      renderBringupTable();
+    }
+
+    function editBringupItem(id) {
+      const item = appState.bringupLogs.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('bu-edit-id').value = item.id;
+      document.getElementById('bu-board').value = item.board;
+      document.getElementById('bu-rail').value = item.rail;
+      document.getElementById('bu-measured').value = item.measured;
+      document.getElementById('bu-status').value = item.status;
+      document.getElementById('bu-note').value = item.note;
+      document.getElementById('bu-submit-btn').textContent = 'Lưu sửa';
+      document.getElementById('bu-cancel-btn').classList.remove('hidden');
+    }
+
+    function deleteBringupItem(id) {
+      appState.bringupLogs = appState.bringupLogs.filter(x => x.id !== id);
+      saveState(true);
+      renderBringupTable();
+      showToast('Đã xóa dòng Bring-up Log', 'info');
+    }
+
+    function resetBringupForm() {
+      document.getElementById('bu-edit-id').value = '';
+      document.getElementById('bu-board').value = '';
+      document.getElementById('bu-rail').value = '';
+      document.getElementById('bu-measured').value = '';
+      document.getElementById('bu-note').value = '';
+      document.getElementById('bu-submit-btn').textContent = '+ Lưu đo';
+      document.getElementById('bu-cancel-btn').classList.add('hidden');
+    }
+
+    function exportBringupCsv() {
+      const headers = ['Thoi gian', 'Ten Board / Rev', 'Diem kiem tra (Testpoint)', 'Ket qua do', 'Trang thai', 'Ghi chu ky thuat'];
+      const rows = appState.bringupLogs.map(l => [l.time, l.board, l.rail, l.measured, l.status, l.note]);
+      downloadCsvFile('BienBan_BringUp_Board.csv', headers, rows);
+    }
+
+    // Gerber Checklist, README Generator & Embedded Snippets
+    function renderGerberChecklist() {
+      const type = document.getElementById('gerber-board-type').value;
+      const lists = {
+        '2layer': [
+          'Đo thông mạch nguội toàn bộ các đường Vcc (+12V, +5V, +3.3V) với GND trước khi cấp điện',
+          'Kiểm tra đúng chiều Diode chỉnh lưu, Tụ hóa phân cực và chân 1 của IC',
+          'Chạy DRC 0 lỗi: Clearance ≥ 6 mil, Track width ≥ 8 mil, Via drill ≥ 0.3mm',
+          'Xuất đủ Top/Bottom Copper, SolderMask, Silkscreen, Outline & Drill Excellon'
+        ],
+        '4layer': [
+          'Đảm bảo lớp L2 là Solid GND Plane liền mạch, không cắt rãnh dưới đường tín hiệu nhanh',
+          'Đặt tụ Bypass 100nF cách chân nguồn IC < 2mm kèm Via nối thẳng xuống lớp GND',
+          'Kiểm tra kiểm soát trở kháng 50Ω / 90Ω USB vi sai theo Stackup của nhà máy PCB',
+          'Kiểm tra lại thứ tự lớp (Layer Stackup) trong file Gerber trước khi đặt sản xuất'
+        ],
+        'smps': [
+          'Đảm bảo khe hở Creepage Sơ cấp (220VAC) – Thứ cấp ≥ 6.4mm và có rãnh khoét Slot',
+          'Cấp điện lần đầu BẮT BUỘC nối tiếp qua bóng đèn sợi đốt 60W–100W chống nổ IGBT/MOSFET',
+          'Kiểm tra điện trở xả tụ lọc nguồn đầu vào & cầu chì đầu vào đúng dòng định mức',
+          'Kiểm tra cách ly Opto PC817 và tụ chống nhiễu Y1 đạt chuẩn an toàn điện'
+        ],
+        'rf': [
+          'Xóa sạch lớp đồng (Keepout All Layers) bên dưới vùng Anten PCB / Module WiFi/LoRa',
+          'Đặt nhiều Via khâu GND (Via Stitching) dọc hai bên đường truyền RF 50Ω',
+          'Bổ sung tụ Tantalum 100µF + gốm 10µF sát chân nguồn Module để chịu xung phát TX 300mA',
+          'Kiểm tra đầu nối SMA/IPEX và mạch phối hợp trở kháng Pi-Network'
+        ]
+      };
+      document.getElementById('gerber-checklist-items').innerHTML = lists[type].map(txt => `
+        <label class="flex items-start gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer">
+          <input type="checkbox" class="mt-0.5 accent-emerald-600 rounded" />
+          <span>${txt}</span>
+        </label>
+      `).join('');
+    }
+
+    function generateReadme() {
+      const name = document.getElementById('rm-name').value;
+      const mcu = document.getElementById('rm-mcu').value;
+      const power = document.getElementById('rm-power').value;
+      const comm = document.getElementById('rm-comm').value;
+      document.getElementById('rm-output').value = `# ${name}
+## 1. Thông số phần cứng chính
+- **Vi điều khiển:** ${mcu}
+- **Nguồn cấp đầu vào:** ${power}
+- **Chuẩn giao tiếp:** ${comm}
+
+## 2. Quy trình kiểm thử trước cấp điện (Bring-up)
+1. Đo kiểm trở kháng các rail nguồn (+12V, +5V, +3V3) so với GND > 1kΩ.
+2. Cấp nguồn giới hạn dòng 0.3A, kiểm tra dòng không tải < 45mA.
+3. Nạp Firmware qua cổng UART/SWD và kiểm tra Log hệ thống.
+
+## 3. Tài liệu đính kèm bàn giao
+- \`/Hardware/Gerber_Production.zip\`
+- \`/Hardware/BOM_Standard.csv\`
+- \`/Firmware/Release_v1.0.bin\``;
+    }
+
+    function copyReadmeOutput() {
+      copyTextSafe(document.getElementById('rm-output').value, 'Đã sao chép tài liệu README.md!');
+    }
+
+    const CODE_SNIPPETS = {
+      esp_mqtt: `#include <WiFi.h>
+#include <PubSubClient.h>
+
+WiFiClient espClient;
+PubSubClient mqtt(espClient);
+unsigned long lastReconnect = 0;
+
+void mqttLoopNonBlocking() {
+  if (WiFi.status() != WL_CONNECTED) return;
+  if (!mqtt.connected()) {
+    if (millis() - lastReconnect > 3000) {
+      lastReconnect = millis();
+      if (mqtt.connect("XuongMach_Node01")) {
+        mqtt.subscribe("xuongmach/node01/cmd");
+      }
+    }
+  } else {
+    mqtt.loop();
+  }
+}`,
+      modbus_crc: `uint16_t modbusCRC16(const uint8_t *buf, uint16_t len) {
+  uint16_t crc = 0xFFFF;
+  for (uint16_t pos = 0; pos < len; pos++) {
+    crc ^= (uint16_t)buf[pos];
+    for (int i = 8; i != 0; i--) {
+      if ((crc & 0x0001) != 0) {
+        crc >>= 1;
+        crc ^= 0xA001;
+      } else {
+        crc >>= 1;
+      }
+    }
+  }
+  return crc;
+}`,
+      adc_kalman: `// Bộ lọc EMA mượt tín hiệu ADC cảm biến công nghiệp
+float emaFiltered = 0.0f;
+const float ALPHA = 0.15f; // 0.05 -> 0.3
+
+float readFilteredVoltage(int pin) {
+  int raw = analogRead(pin);
+  float volt = (raw / 4095.0f) * 3.3f;
+  emaFiltered = ALPHA * volt + (1.0f - ALPHA) * emaFiltered;
+  return emaFiltered;
+}`,
+      web_dash: `<!-- Web Dashboard MQTT mini kết nối qua WebSocket -->
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"><\/script>
+<script>
+  const client = mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+  client.on('connect', () => {
+    client.subscribe('xuongmach/node01/telemetry');
+  });
+  client.on('message', (topic, msg) => {
+    console.log('Dữ liệu board:', JSON.parse(msg.toString()));
+  });
+<\/script>`
+    };
+
+    function renderSnippetCode() {
+      const key = document.getElementById('snippet-selector').value;
+      document.getElementById('snippet-code-box').textContent = CODE_SNIPPETS[key];
+    }
+
+    function copySnippetOutput() {
+      copyTextSafe(document.getElementById('snippet-code-box').textContent, 'Đã sao chép đoạn mã kỹ thuật!');
+    }
+
+    /* =========================================================================
+       7. SPACE 3: EQUIPMENT, CASE LOG CRUD + CSV & COMPONENT EQUIVALENTS
+    ========================================================================= */
+    const EQUIPMENT_GUIDES = [
+      {
+        icon: '📟',
+        name: 'Đồng Hồ Vạn Năng Số (VOM)',
+        tip: 'Luôn rút que đỏ khỏi lỗ đo dòng 10A ngay sau khi đo xong! Để nhầm lỗ 10A mà chọc vào ổ điện 220V sẽ nổ cầu chì hoặc cháy đồng hồ.',
+        steps: ['Đo nguội: Chọn thang Diode/Thông mạch kiểm tra chập tụ nguồn, MOSFET D-S.', 'Đo nóng: Thang DCV đo sụt áp trực tiếp trên điện trở mồi và chân Vcc IC.']
+      },
+      {
+        icon: '📈',
+        name: 'Máy Hiện Sóng (Oscilloscope)',
+        tip: 'Kẹp mass (cá sấu) của Probe CH1 và CH2 luôn nối chung với đất mạch! Khi đo phần sơ cấp 220VAC bắt buộc phải cấp nguồn board qua Biến áp cách ly.',
+        steps: ['Gạt Probe sang nấc 10X để giảm điện dung ký sinh và tăng dải đo áp.', 'Dùng chế độ AC Coupling để soi độ gợn nhiễu (Ripple) nguồn xung 5V/3.3V.']
+      },
+      {
+        icon: '🔋',
+        name: 'Máy Cấp Nguồn DC Giới Hạn Dòng',
+        tip: 'Cài sẵn điện áp đúng mức rail mạch (VD: 3.3V) và giới hạn dòng 0.5A–1A trước khi kẹp vào mạch chạm chập để tìm linh kiện nóng mà không làm cháy đứt đường đồng.',
+        steps: ['Chỉnh áp → Chập hai que đặt dòng giới hạn → Kẹp vào board.', 'Dùng camera nhiệt hoặc cồn IPA nhỏ lên board xem linh kiện nào bay hơi nhanh nhất.']
+      },
+      {
+        icon: '🔥',
+        name: 'Trạm Hàn & Máy Khò Nhiệt SMD',
+        tip: 'Khò IC gần các đầu nối nhựa hoặc tụ hóa nên dán băng keo chịu nhiệt Kapton che chắn xung quanh; chỉnh gió vừa phải để không thổi bay linh kiện 0402.',
+        steps: ['Nhiệt độ hàn chì chuẩn: 330°C–360°C; khò tháo IC dán: 350°C–380°C.', 'Bôi đủ nhựa thông/Flux trước khi khò giúp chì chảy đều và bóng chân.']
+      },
+      {
+        icon: '💡',
+        name: 'Đèn Thử Tải & Biến Áp Cách Ly',
+        tip: 'Mọi board nguồn xung, bếp từ, máy giặt sau khi thay linh kiện công suất đều phải thử lần đầu qua bóng đèn sợi đốt 60W–100W mắc nối tiếp dây pha.',
+        steps: ['Đèn sáng rực rồi tắt hẳn: Tụ lọc đã nạp đầy, mạch hết chạm chập.', 'Đèn sáng rực liên tục: Mạch vẫn còn chập công suất, bóng đèn đã cứu IGBT khỏi nổ!']
+      }
+    ];
+
+    function renderEquipmentGuides() {
+      document.getElementById('equipment-cards-grid').innerHTML = EQUIPMENT_GUIDES.map(eq => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-center gap-2 font-extrabold text-sm">
+            <span class="text-xl">${eq.icon}</span>
+            <span>${eq.name}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
+            <strong>⚠️ An toàn:</strong> ${eq.tip}
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+            ${eq.steps.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // Repair Case Log CRUD + CSV (Upgrade 3)
+    function renderCaseLogTable() {
+      const q = (document.getElementById('case-search-input')?.value || '').trim().toLowerCase();
+      const filtered = appState.caseLogs.filter(c =>
+        !q || `${c.device} ${c.symptom} ${c.cause} ${c.fix}`.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('case-table-body');
+      tbody.innerHTML = filtered.map(c => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="p-2.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">${c.date}</td>
+          <td class="p-2.5 font-bold">${c.device}</td>
+          <td class="p-2.5 text-rose-600 dark:text-rose-400 font-medium">${c.symptom}</td>
+          <td class="p-2.5">${c.cause}</td>
+          <td class="p-2.5 font-mono text-emerald-700 dark:text-emerald-300">${c.fix}</td>
+          <td class="p-2.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.result === 'Hoàn thành' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}">${c.result}</span>
+          </td>
+          <td class="p-2.5 text-center whitespace-nowrap">
+            <button onclick="editCaseItem('${c.id}')" class="px-2 py-1 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold mr-1">Sửa</button>
+            <button onclick="deleteCaseItem('${c.id}')" class="px-2 py-1 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveCaseItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('case-edit-id').value;
+      const existing = appState.caseLogs.find(x => x.id === editId);
+      const today = new Date().toLocaleDateString('vi-VN');
+      const item = {
+        id: editId || 'cs_' + Date.now(),
+        date: existing ? existing.date : today,
+        device: document.getElementById('case-device').value.trim(),
+        symptom: document.getElementById('case-symptom').value.trim(),
+        cause: document.getElementById('case-cause').value.trim(),
+        fix: document.getElementById('case-fix').value.trim(),
+        result: document.getElementById('case-result').value
+      };
+      if (editId) {
+        const idx = appState.caseLogs.findIndex(x => x.id === editId);
+        if (idx >= 0) appState.caseLogs[idx] = item;
+        showToast('Đã cập nhật ca sửa chữa', 'success');
+      } else {
+        appState.caseLogs.unshift(item);
+        showToast('Đã ghi nhận ca sửa thực tế mới', 'success');
+      }
+      resetCaseForm();
+      saveState(true);
+      renderCaseLogTable();
+    }
+
+    function editCaseItem(id) {
+      const item = appState.caseLogs.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('case-edit-id').value = item.id;
+      document.getElementById('case-device').value = item.device;
+      document.getElementById('case-symptom').value = item.symptom;
+      document.getElementById('case-cause').value = item.cause;
+      document.getElementById('case-fix').value = item.fix;
+      document.getElementById('case-result').value = item.result;
+      document.getElementById('case-submit-btn').textContent = 'Lưu sửa';
+      document.getElementById('case-cancel-btn').classList.remove('hidden');
+    }
+
+    function deleteCaseItem(id) {
+      appState.caseLogs = appState.caseLogs.filter(x => x.id !== id);
+      saveState(true);
+      renderCaseLogTable();
+      showToast('Đã xóa ca sửa khỏi sổ tay', 'info');
+    }
+
+    function resetCaseForm() {
+      document.getElementById('case-edit-id').value = '';
+      document.getElementById('case-device').value = '';
+      document.getElementById('case-symptom').value = '';
+      document.getElementById('case-cause').value = '';
+      document.getElementById('case-fix').value = '';
+      document.getElementById('case-submit-btn').textContent = '+ Ghi ca';
+      document.getElementById('case-cancel-btn').classList.add('hidden');
+    }
+
+    function exportCaseLogCsv() {
+      const headers = ['Ngay sua', 'Thiet bi / Board', 'Hien tuong / Ma loi', 'Nguyen nhan goc re', 'Giai phap & Linh kien thay', 'Ket qua'];
+      const rows = appState.caseLogs.map(c => [c.date, c.device, c.symptom, c.cause, c.fix, c.result]);
+      downloadCsvFile('SoTay_CaSua_ThucTe.csv', headers, rows);
+    }
+
+    // Component Equivalents Reference
+    const EQUIV_DB = [
+      { code: 'PC817 / EL817', spec: 'Optocoupler Transistor 5kV', pinout: '1:Anode, 2:Cathode, 3:Emitter, 4:Collector', alt: 'TLP521, LTV-817, PS2501', note: 'Kiểm tra hệ số CTR (A/B/C/D) khi dùng cho mạch hồi tiếp' },
+      { code: 'VIPer22A', spec: 'IC Nguồn xung Flyback 12W DIP-8', pinout: '1-2:Source, 3:FB, 4:VDD, 5-8:Drain', alt: 'VIPer12A (công suất nhỏ hơn 8W)', note: 'Không thay trực tiếp bằng TNY268 vì khác sơ đồ chân' },
+      { code: 'TNY268PN', spec: 'IC Nguồn xung TinySwitch 15W', pinout: '1:EN/UV, 2:BP, 4:Drain, 5-8:Source', alt: 'TNY266, TNY267, TNY278PN', note: 'Kiểm tra tụ 100nF chân BP và Diode hồi tiếp' },
+      { code: 'FGA25N120ANTD', spec: 'IGBT Bếp từ 1200V 25A TO-3P', pinout: '1:Gate, 2:Collector, 3:Emitter', alt: 'H20R1203, IHW20N120R3, 25N120', note: 'Phải có Diode nội tích hợp và kiểm tra Driver 18V trước khi đóng' },
+      { code: 'IRF540N', spec: 'MOSFET kênh N 100V 33A TO-220', pinout: '1:Gate, 2:Drain, 3:Source', alt: 'IRFZ44N (55V), STP55NF06, IRF3205', note: 'Nếu kích trực tiếp từ MCU 3.3V nên dùng IRLZ44N (Logic-Level)' },
+      { code: 'BTA16-600B', spec: 'Triac 600V 16A cách ly vỏ', pinout: '1:A1, 2:A2, 3:Gate', alt: 'BTA12-600B, BTA24-600B, BT139', note: 'Dòng BTA cách ly vỏ tản nhiệt với A2, dòng BTB thông vỏ với A2' },
+      { code: 'TL431', spec: 'IC Tham chiếu áp chính xác 2.5V', pinout: 'SOT-23 / TO-92 (Ref, Anode, Cathode)', alt: 'AZ431, KIA431, KA431', note: 'Chú ý chân SOT-23 và TO-92 có thứ tự khác nhau, đo kỹ chân Ref' },
+      { code: 'SS34', spec: 'Diode Schottky 40V 3A SMA', pinout: '2 chân SMD có vạch Cathode', alt: 'SK34, B340A, 1N5822 (chân cắm)', note: 'Dùng trong mạch Buck tốc độ cao, không thay bằng 1N4007 thường' }
+    ];
+
+    function renderEquivalentTable() {
+      const q = (document.getElementById('equiv-search-input')?.value || '').trim().toLowerCase();
+      const filtered = EQUIV_DB.filter(e => !q || `${e.code} ${e.spec} ${e.alt} ${e.note}`.toLowerCase().includes(q));
+      document.getElementById('equiv-table-body').innerHTML = filtered.map(e => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="p-2.5 font-mono font-bold text-brand-600 dark:text-brand-400">${e.code}</td>
+          <td class="p-2.5 font-semibold">${e.spec}</td>
+          <td class="p-2.5 font-mono text-[11px]">${e.pinout}</td>
+          <td class="p-2.5 font-mono font-bold text-emerald-700 dark:text-emerald-300">${e.alt}</td>
+          <td class="p-2.5 text-slate-600 dark:text-slate-300">${e.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =========================================================================
+       8. SPACE 4: FLASHCARDS 3D + SRS, MOCK EXAM & 16 INTERVIEW QUESTIONS
+    ========================================================================= */
+    const FLASHCARDS_DATA = [
+      { id: 'fc1', cat: 'Chặng 1 • Linh kiện', q: 'Tại sao luôn phải mắc trở 10kΩ nối giữa chân Gate và Source của MOSFET?', a: 'Để xả điện tích tụ ký sinh Cgs khi chân điều khiển MCU ở trạng thái trở kháng cao (lúc khởi động/reset), ngăn MOSFET tự kích dẫn gây chập nổ.' },
+      { id: 'fc2', cat: 'Chặng 1 • Nguồn', q: 'Tụ Bypass 100nF đặt sát chân Vcc-GND của vi điều khiển có tác dụng gì?', a: 'Cung cấp dòng xung tức thời tần số cao khi các cổng logic chuyển trạng thái và lọc nhiễu cao tần mà tụ hóa điện dung lớn không lọc kịp do cảm kháng ký sinh ESL.' },
+      { id: 'fc3', cat: 'Chặng 2 • PCB', q: 'Quy tắc "Hot Loop" khi layout mạch nguồn xung Buck là gì?', a: 'Vòng lặp dòng chuyển mạch cao tần gồm Tụ đầu vào Cin → Khóa đóng cắt IC → Diode/MOSFET đồng bộ phải có diện tích nhỏ nhất có thể để giảm phát xạ nhiễu EMI và sụt áp.' },
+      { id: 'fc4', cat: 'Chặng 2 • An toàn điện', q: 'Phân biệt Creepage và Clearance trên mạch PCB điện áp cao?', a: 'Clearance là khoảng cách ngắn nhất qua không khí giữa 2 điểm dẫn điện; Creepage là khoảng cách ngắn nhất men theo bề mặt vật liệu cách điện FR4.' },
+      { id: 'fc5', cat: 'Chặng 3 • Giao tiếp', q: 'Tại sao đường truyền RS485 dài cần mắc điện trở đầu cuối 120Ω ở hai đầu tuyến?', a: 'Để phối hợp trở kháng đặc tính của cáp xoắn đôi (120Ω), triệt tiêu hiện tượng phản xạ sóng tín hiệu gây méo bit ở tốc độ Baud cao hoặc dây dài.' },
+      { id: 'fc6', cat: 'Chặng 3 • IoT', q: 'Cơ chế Last Will and Testament (LWT) trong MQTT hoạt động thế nào?', a: 'Thiết bị đăng ký trước một bản tin trăng trối với Broker; nếu thiết bị mất kết nối đột ngột (cúp điện, rớt mạng), Broker sẽ tự động phát bản tin LWT báo trạng thái Offline.' },
+      { id: 'fc7', cat: 'Chặng 4 • Sửa Board', q: 'Khi sửa nguồn xung thấy nguồn ra nhấp nháy liên tục (hiccup), nguyên nhân thường gặp nhất là gì?', a: 'Khô tụ lọc nguồn nuôi IC dao động (tụ 10µF–47µF/50V chân Vcc), lỗi mạch hồi tiếp TL431 + Opto PC817, hoặc chập tải nhẹ ở đầu ra.' },
+      { id: 'fc8', cat: 'Chặng 4 • Bếp từ', q: 'Tụ cộng hưởng 0.27µF–0.33µF / 1200V trên bếp từ bị giảm điện dung sẽ gây hậu quả gì?', a: 'Làm tăng vọt xung điện áp ngược Vce đặt lên chân Collector của IGBT, dẫn đến chết nổ IGBT ngay sau vài giây đun công suất cao.' }
+    ];
+
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function switchReviewTab(tab) {
+      ['flashcards', 'exam', 'interview'].forEach(t => {
+        document.getElementById(`rev-view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`rev-tab-${t}`);
+        btn.className = t === tab
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 shadow-sm text-emerald-600 dark:text-emerald-400'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500';
+      });
+    }
+
+    function renderFlashcard() {
+      const card = FLASHCARDS_DATA[fcIndex % FLASHCARDS_DATA.length];
+      fcFlipped = false;
+      document.getElementById('fc-card-inner').classList.remove('rotate-y-180');
+      document.getElementById('fc-counter').textContent = `Thẻ ${fcIndex + 1} / ${FLASHCARDS_DATA.length}`;
+      document.getElementById('fc-category').textContent = card.cat;
+      document.getElementById('fc-front-text').textContent = card.q;
+      document.getElementById('fc-back-text').textContent = card.a;
+
+      const srs = appState.srsProgress[card.id];
+      document.getElementById('fc-srs-badge').textContent = srs
+        ? `Chu kỳ SRS: ${srs.days} ngày (Ôn tiếp: ${srs.nextDate})`
+        : 'Mức SRS: Thẻ mới (1 ngày)';
+      renderSrsStats();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card-inner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function rateFlashcard(days) {
+      const card = FLASHCARDS_DATA[fcIndex % FLASHCARDS_DATA.length];
+      const next = new Date(Date.now() + days * 86400000).toLocaleDateString('vi-VN');
+      appState.srsProgress[card.id] = { days, nextDate: next };
+      saveState(true);
+      showToast(`Đã xếp lịch ôn thẻ này sau ${days} ngày (${next})`, 'success');
+      fcIndex = (fcIndex + 1) % FLASHCARDS_DATA.length;
+      renderFlashcard();
+    }
+
+    function renderSrsStats() {
+      const entries = Object.entries(appState.srsProgress);
+      const box = document.getElementById('srs-stats-box');
+      if (!entries.length) {
+        box.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-500">Bạn chưa đánh giá thẻ nào. Hãy lật thẻ và chọn mức độ nhớ (1-3-7-14 ngày).</div>`;
+        return;
+      }
+      box.innerHTML = entries.map(([id, info]) => {
+        const c = FLASHCARDS_DATA.find(x => x.id === id);
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <span class="truncate font-semibold">${c ? c.q : id}</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono shrink-0">${info.days}d • ${info.nextDate}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Mock Exam with Timer & 4-Domain Bar Chart
+    const EXAM_BANK = [
+      { domain: 'Linh kiện & Đo', q: 'Linh kiện nào dùng để ổn áp tham chiếu 2.5V chính xác trong mạch hồi tiếp nguồn xung?', opts: ['1N4148', 'TL431', '78L05', 'SS34'], ans: 1 },
+      { domain: 'Linh kiện & Đo', q: 'Khi đo nguội hai đầu tụ lọc nguồn 310VDC bằng thang thông mạch thấy kêu bíp liên tục, kết luận nào hợp lý nhất?', opts: ['Tụ đã nạp đầy điện', 'Đang bị chập ngắn mạch trên đường cao áp (cầu Diode, MOSFET/IGBT hoặc IC nguồn)', 'Đồng hồ hết pin', 'Mạch hoạt động bình thường'], ans: 1 },
+      { domain: 'Thiết kế PCB', q: 'Mục đích chính của việc khoét rãnh (Slot) trên PCB giữa chân sơ cấp và thứ cấp Opto PC817 là gì?', opts: ['Cho mạch nhẹ hơn', 'Tăng khoảng cách Creepage chống phóng điện bề mặt khi ẩm bụi', 'Tản nhiệt cho Opto', 'Giảm giá thành mạch in'], ans: 1 },
+      { domain: 'Thiết kế PCB', q: 'Để giảm nhiễu vòng lặp nguồn trên mạch Buck, tụ gốm đầu vào Cin phải đặt như thế nào?', opts: ['Càng xa IC càng tốt', 'Sát chân VIN và GND của IC Buck nhất có thể', 'Đặt ở mặt đáy và nối dây dài', 'Không cần tụ gốm nếu có tụ hóa'], ans: 1 },
+      { domain: 'Lập trình & IoT', q: 'Trong giao thức MQTT, mức QoS nào đảm bảo bản tin được gửi đến người nhận ít nhất một lần (có gói PUBACK)?', opts: ['QoS 0', 'QoS 1', 'QoS 2', 'QoS 3'], ans: 1 },
+      { domain: 'Lập trình & IoT', q: 'Tại sao bus I2C cần hai điện trở kéo lên (Pull-up) trên đường SDA và SCL?', opts: ['Vì chân I2C hoạt động ở chế độ cực máng hở (Open-Drain)', 'Để tăng áp lên 12V', 'Để chống ngược cực nguồn', 'Để đo dòng tiêu thụ'], ans: 0 },
+      { domain: 'Sửa Board', q: 'Bếp từ bật lên báo lỗi E0 (không nhận nồi) nhưng vẫn có tiếng tít và quạt quay, khối nào cần kiểm tra trước?', opts: ['Cầu chì tổng', 'Mạch hồi tiếp nhận nồi (các điện trở giá trị lớn 330kΩ–820kΩ) và tụ cộng hưởng', 'Màn hình LED hiển thị', 'Nút bấm nguồn'], ans: 1 },
+      { domain: 'Sửa Board', q: 'Tác dụng của bóng đèn sợi đốt 60W mắc nối tiếp nguồn 220VAC khi thử board vừa sửa xong là gì?', opts: ['Làm sáng bàn làm việc', 'Hạn chế dòng ngắn mạch, cứu IGBT/MOSFET khỏi nổ nếu mạch vẫn còn lỗi', 'Tăng công suất cho board', 'Lọc nhiễu sóng hài'], ans: 1 }
+    ];
+
+    let examTimerInterval = null;
+    let examSecondsLeft = 600;
+    let examUserAnswers = {};
+
+    function startMockExam() {
+      examSecondsLeft = 600;
+      examUserAnswers = {};
+      document.getElementById('exam-result-panel').classList.add('hidden');
+      clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        examSecondsLeft--;
+        const m = String(Math.floor(examSecondsLeft / 60)).padStart(2, '0');
+        const s = String(examSecondsLeft % 60).padStart(2, '0');
+        document.getElementById('exam-timer').textContent = `${m}:${s}`;
+        if (examSecondsLeft <= 0) submitMockExam();
+      }, 1000);
+
+      document.getElementById('exam-questions-container').innerHTML = EXAM_BANK.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-400">
+            <span>Câu ${idx + 1} / ${EXAM_BANK.length}</span>
+            <span class="px-2 py-0.5 rounded bg-brand-500/15 text-brand-600 dark:text-brand-300">${item.domain}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold">${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs">
+                <input type="radio" name="exam-q-${idx}" onchange="examUserAnswers[${idx}] = ${oIdx}" class="accent-emerald-600" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitMockExam() {
+      clearInterval(examTimerInterval);
+      let correct = 0;
+      const domainStats = {
+        'Linh kiện & Đo': { ok: 0, total: 0 },
+        'Thiết kế PCB': { ok: 0, total: 0 },
+        'Lập trình & IoT': { ok: 0, total: 0 },
+        'Sửa Board': { ok: 0, total: 0 }
+      };
+
+      EXAM_BANK.forEach((item, idx) => {
+        domainStats[item.domain].total++;
+        if (examUserAnswers[idx] === item.ans) {
+          correct++;
+          domainStats[item.domain].ok++;
+        } else {
+          if (!appState.wrongQuestions.some(w => w.q === item.q)) {
+            appState.wrongQuestions.push({ q: item.q, rightAns: item.opts[item.ans], domain: item.domain });
+          }
+        }
+      });
+
+      saveState(true);
+      renderWrongQuestions();
+
+      const resPanel = document.getElementById('exam-result-panel');
+      resPanel.classList.remove('hidden');
+      document.getElementById('exam-score-headline').textContent = `Kết quả sát hạch: ${correct} / ${EXAM_BANK.length} câu đúng (${Math.round((correct / EXAM_BANK.length) * 100)}%)`;
+
+      document.getElementById('exam-domain-chart').innerHTML = Object.entries(domainStats).map(([dom, st]) => {
+        const pct = Math.round((st.ok / st.total) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span>${dom}</span>
+              <span class="font-mono text-emerald-600 dark:text-emerald-400">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      showToast(`Đã chấm điểm bài thi: ${correct}/${EXAM_BANK.length} câu đúng`, 'success');
+    }
+
+    function renderWrongQuestions() {
+      const list = appState.wrongQuestions || [];
+      document.getElementById('wrong-count').textContent = list.length;
+      const el = document.getElementById('wrong-questions-list');
+      if (!list.length) {
+        el.innerHTML = `<div class="text-slate-500">Chưa có câu sai nào được ghi nhận.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(w => `
+        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 space-y-1">
+          <div class="font-bold text-rose-700 dark:text-rose-300">[${w.domain}] ${w.q}</div>
+          <div class="text-emerald-700 dark:text-emerald-300 font-semibold">→ Đáp án chuẩn: ${w.rightAns}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearWrongQuestions() {
+      appState.wrongQuestions = [];
+      saveState(true);
+      renderWrongQuestions();
+      showToast('Đã làm sạch danh sách câu sai', 'info');
+    }
+
+    // 16 Engineer Interview Questions
+    const INTERVIEW_16 = [
+      ['1. Sự khác biệt cốt lõi giữa LDO (AMS1117) và DC-DC Buck (LM2596/MP1584) là gì? Khi nào chọn loại nào?', 'LDO tiêu tán công suất dư dưới dạng nhiệt P = (Vin - Vout) × Iout nên hiệu suất thấp khi chênh áp lớn, nhưng nhiễu gợn cực thấp (tốt cho ADC/RF). Buck dùng khóa đóng cắt + cuộn cảm nên hiệu suất 85–95% cho dòng lớn.'],
+      ['2. Giải thích hiện tượng nảy phím cơ (Switch Bounce) và cách xử lý bằng phần cứng lẫn phần mềm?', 'Tiếp điểm cơ khí va đập tạo xung dao động trong 5–20ms. Phần cứng dùng mạch lọc thông thấp RC + Schmitt Trigger; phần mềm dùng bộ đếm thời gian non-blocking (millis/Timer) xác nhận trạng thái ổn định sau 20ms.'],
+      ['3. Tại sao không nên nối chung GND công suất động cơ trực tiếp ngang qua vùng GND cảm biến Analog nhạy cảm?', 'Dòng lớn của động cơ chạy qua trở kháng đường đồng tạo sụt áp ΔV = I·R làm dịch mức điện áp tham chiếu GND của cảm biến (Ground Bounce). Cần tách nhánh và nối chung tại 1 điểm duy nhất (Star Ground) ở tụ nguồn tổng.'],
+      ['4. Hiện tượng Latch-up trên CMOS IC là gì và cách phòng tránh trên PCB?', 'Xảy ra khi điện áp chân I/O vượt quá Vcc+0.3V hoặc thấp hơn GND-0.3V kích hoạt cấu trúc Thyristor ký sinh gây đoản mạch nội IC. Phòng tránh bằng trở nối tiếp hạn dòng, Diode kẹp TVS/Schottky và cấp nguồn đúng trình tự.'],
+      ['5. Khi chọn MOSFET đóng cắt tần số cao 100kHz, thông số nào quan trọng hơn: Rds(on) hay Tổng điện tích cổng Qg?', 'Cả hai đều quan trọng: Rds(on) quyết định tổn hao dẫn (I²·R), còn Qg quyết định tổn hao chuyển mạch và dòng đỉnh yêu cầu từ mạch Gate Driver để đóng/mở dứt khoát.'],
+      ['6. Tại sao mạch cầu H điều khiển động cơ DC cần thời gian chết (Dead-time)?', 'Để đảm bảo MOSFET nhánh trên đã khóa hoàn toàn trước khi MOSFET nhánh dưới mở ra, tránh hiện tượng dẫn xuyên (Shoot-through) làm chập thẳng Vcc xuống GND gây nổ cầu H.'],
+      ['7. Phân biệt giao tiếp UART, SPI và I2C về tốc độ, số dây và khả năng mở rộng?', 'UART bất đồng bộ 2 dây (TX/RX) điểm-điểm; SPI đồng bộ 4 dây tốc độ rất cao (hàng chục MHz) nhưng mỗi Slave cần 1 chân CS; I2C đồng bộ 2 dây (SDA/SCL) hỗ trợ nhiều thiết bị qua địa chỉ 7/10-bit nhưng tốc độ thấp hơn (100kHz–1MHz).'],
+      ['8. Nguyên lý hoạt động của mạch hồi tiếp cách ly dùng TL431 và PC817 trong nguồn xung Flyback?', 'TL431 so sánh điện áp chia áp đầu ra với mức chuẩn nội 2.5V; khi Vout tăng, TL431 dẫn mạnh hơn làm sáng LED trong PC817, kéo chân FB của IC nguồn sơ cấp giảm độ rộng xung PWM để ổn định điện áp ra.'],
+      ['9. Làm thế nào để thiết kế thiết bị IoT dùng pin chạy được trên 1 năm?', 'Dùng chế độ Deep Sleep (< 20µA), ngắt nguồn ngoại vi/cảm biến qua MOSFET khi ngủ, dùng LDO dòng tĩnh siêu thấp (Iq < 5µA), gom dữ liệu gửi theo chu kỳ và giữ kết nối tĩnh IP để rút ngắn thời gian bật WiFi.'],
+      ['10. Watchdog Timer (WDT) hoạt động ra sao và cần lưu ý gì khi dùng với FreeRTOS?', 'WDT là bộ đếm phần cứng độc lập; phần mềm phải định kỳ xóa cờ (Feed/Kick). Nếu code bị treo vòng lặp vô hạn, WDT tràn sẽ tự động Reset MCU. Với FreeRTOS, chỉ Reset WDT khi tất cả các Task quan trọng đều báo khỏe mạnh.'],
+      ['11. Quy trình 5 bước kiểm tra một board mạch mẫu vừa mới hàn xong từ nhà máy (Board Bring-up)?', '1. Soi kính lúp kiểm tra cầu chì/chập chân IC; 2. Đo nguội trở kháng các rail nguồn; 3. Cấp nguồn giới hạn dòng kiểm tra dòng tĩnh; 4. Đo áp và độ gợn các rail bằng Oscillo; 5. Nạp firmware test ngoại vi từng khối.'],
+      ['12. Tại sao cần dùng giao thức Modbus RTU trên nền RS485 thay vì truyền UART trực tiếp trong nhà máy?', 'RS485 truyền tín hiệu vi sai (A-B) nên triệt tiêu nhiễu điện từ EMI của biến tần/động cơ trên đường dây dài tới 1200m, còn Modbus RTU chuẩn hóa khung truyền địa chỉ và mã kiểm tra lỗi CRC16.'],
+      ['13. Giải thích tác dụng của Diode Flyback mắc song song ngược với cuộn hút Relay?', 'Khi ngắt dòng qua cuộn cảm Relay, sức điện động tự cảm V = -L·(di/dt) tạo xung áp ngược hàng trăm Volt. Diode Flyback tạo vòng khép kín xả năng lượng cuộn cảm an toàn, bảo vệ Transistor/MOSFET kích.'],
+      ['14. Khi đọc cảm biến công nghiệp 4–20mA bằng ADC 3.3V của vi điều khiển, bạn thiết kế mạch chuyển đổi thế nào?', 'Dùng điện trở Shunt chính xác 150Ω (0.1%): tại 4mA tạo 0.6V, tại 20mA tạo 3.0V, kèm mạch lọc RC thông thấp và Diode Zener 3.3V bảo vệ quá áp chân ADC.'],
+      ['15. Cách phát hiện một tụ hóa trên board nguồn cũ bị giảm chất lượng mà không cần tháo khỏi mạch?', 'Dùng đồng hồ đo ESR (nội trở tương đương) trực tiếp trên mạch hoặc dùng máy hiện sóng soi độ gợn sóng 100Hz/tần số xung tại hai đầu tụ khi mạch đang chạy có tải.'],
+      ['16. Kinh nghiệm xử lý một ca sửa board khó không có sơ đồ nguyên lý (Schematic)?', 'Tra Datasheet các IC chính trên board để xác định chân Vcc, GND, FB, Driver; vẽ phác thảo lại sơ đồ khối xung quanh vùng nghi ngờ; dùng phương pháp so sánh điện áp/trở kháng với kênh tương tự còn sống.']
+    ];
+
+    function renderInterviewQuestions() {
+      document.getElementById('interview-accordion').innerHTML = INTERVIEW_16.map(([q, a], idx) => `
+        <details class="group rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
+          <summary class="font-bold text-xs sm:text-sm cursor-pointer list-none flex items-center justify-between gap-2">
+            <span>${q}</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-mono text-xs shrink-0 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong class="text-emerald-600 dark:text-emerald-400">Gợi ý trả lời chuẩn kỹ sư:</strong> ${a}
+          </div>
+        </details>
+      `).join('');
+    }
+
+    /* =========================================================================
+       9. NAVIGATION, DARK MODE & PWA INSTALL PROMPT (UPGRADE 4)
+    ========================================================================= */
+    function switchSpace(space) {
+      currentSpace = space;
+      document.querySelectorAll('.space-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`space-${space}`).classList.remove('hidden');
+
+      ['learn', 'workbench', 'repair', 'review'].forEach(s => {
+        const dBtn = document.getElementById(`nav-desk-${s}`);
+        const mBtn = document.getElementById(`nav-mob-${s}`);
+        if (s === space) {
+          dBtn.className = 'space-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm transition-all';
+          mBtn.className = 'mob-nav-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 transition';
+        } else {
+          dBtn.className = 'space-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+          mBtn.className = 'mob-nav-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('xuongmach_theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('pwa-install-btn').classList.remove('hidden');
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') showToast('Đang cài đặt Xưởng Mạch lên màn hình chính!', 'success');
+        deferredInstallPrompt = null;
+      } else {
+        showToast('Trên iPhone/Safari: Bấm Chia sẻ (Share) → Thêm vào MH chính (Add to Home Screen)', 'info');
+      }
+    }
+
+    function refreshAllViews() {
+      updateLearnProgressUI();
+      renderLessonList();
+      renderActiveLesson();
+      renderBomTable();
+      renderBringupTable();
+      renderCaseLogTable();
+      renderFlashcard();
+      renderWrongQuestions();
+    }
+
+    /* =========================================================================
+       10. APP BOOTSTRAP
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Restore Theme
+      const savedTheme = localStorage.getItem('xuongmach_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      }
+
+      // Initialize Spaces & Calculators
+      switchSpace('learn');
+      setStageFilter(1);
+      selectLesson(1);
+      updateLearnProgressUI();
+
+      switchWorkbenchTab('calcs');
+      calcOhmLed();
+      renderResistorBandsUI();
+      calcDivider();
+      calcE24Match();
+      calcPcbTrace();
+      calcCreepage();
+      calcOptoSnubber();
+      calcBatteryLife();
+      calcLampCbb();
+      simulateMqtt();
+
+      renderBomTable();
+      renderBringupTable();
+      renderGerberChecklist();
+      generateReadme();
+      renderSnippetCode();
+
+      renderEquipmentGuides();
+      renderCaseLogTable();
+      renderEquivalentTable();
+
+      switchReviewTab('flashcards');
+      renderFlashcard();
+      startMockExam();
+      renderWrongQuestions();
+      renderInterviewQuestions();
+
+      // Initialize Firebase Cloud & Smart Merge Observer
+      initFirebaseFromStorage();
+    });
+  </script>
+</body>
+</html>
